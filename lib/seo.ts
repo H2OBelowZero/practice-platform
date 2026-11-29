@@ -1,69 +1,71 @@
 import type { Metadata } from "next";
-import { AREAS, BRAND, FAQ, isReal, SERVICE_AREAS, SITE, siteUrl, type Post } from "@/lib/site";
+import { CONTACT, LOCATION, SITE, SITE_INDEXABLE, guidePath, siteUrl } from "@/lib/site";
+import type { Article, Service } from "@/lib/site/types";
 
-export const DEFAULT_DESCRIPTION =
-  "Trauma-informed psychotherapy for adults in Randburg, Johannesburg, Sandton and across Gauteng. Book online, complete your forms securely and claim from your medical aid.";
+export const DEFAULT_DESCRIPTION = SITE.introduction;
+export const PRACTICE_TITLE = LOCATION ? `${SITE.role} in ${LOCATION}` : SITE.role;
 
-/** Per-page metadata: canonical URL, social cards and a Johannesburg/Gauteng-aware title. `path` is the route ("/about"). */
 export function pageMeta(path: string, title: string, description: string, extra: Metadata = {}): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", locale: "en_ZA", siteName: BRAND, title, description, url: path, images: ["/opengraph-image"] },
+    openGraph: { type: "website", locale: "en_ZA", siteName: SITE.practitioner, title, description, url: path, images: ["/opengraph-image"] },
     twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
     ...extra,
+    ...(!SITE_INDEXABLE && { robots: { index: false, follow: false } }),
   };
 }
 
 const abs = (path: string) => `${siteUrl()}${path}`;
 
-/** Practice as a schema.org local business. Contact fields are emitted only once SITE holds real details, never placeholders. */
+export function languageAlternates(path: string) {
+  return {
+    canonical: path,
+    languages: {
+      "en-ZA": "/languages",
+      "x-default": "/languages",
+      ...Object.fromEntries(SITE.guides.map(({ lang, slug }) => [lang, guidePath(slug)])),
+    },
+  };
+}
+
 export function practiceSchema() {
-  const url = siteUrl();
+  const address = SITE.address;
   return {
     "@context": "https://schema.org",
-    "@type": ["MedicalBusiness", "ProfessionalService"],
-    "@id": `${url}/#practice`,
-    name: BRAND,
-    url,
+    "@type": "ProfessionalService",
+    "@id": abs("/#practice"),
+    name: SITE.practitioner,
+    url: siteUrl(),
     description: DEFAULT_DESCRIPTION,
-    image: abs("/opengraph-image"),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: SITE.street,
-      addressLocality: SITE.locality,
-      postalCode: SITE.postalCode,
-      addressRegion: "Gauteng",
-      addressCountry: "ZA",
-    },
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Gauteng" },
-      ...SERVICE_AREAS.map((name) => ({ "@type": "City", name })),
-    ],
-    knowsAbout: AREAS.map((a) => a.title),
-    availableLanguage: "en",
-    // A South African number is +27 then nine digits; anything else is not published as a callable number.
-    ...(isReal(SITE.phone) && /^tel:\+27\d{9}$/.test(SITE.phoneHref) && { telephone: SITE.phone }),
-    ...(isReal(SITE.email) && { email: SITE.email }),
-    ...(isReal(SITE.practitioner) && { founder: { "@type": "Person", name: SITE.practitioner, jobTitle: "Psychologist" } }),
+    image: abs(SITE.portrait?.src ?? "/opengraph-image"),
+    ...(address && {
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: address.street,
+        addressLocality: address.city,
+        ...(address.postalCode && { postalCode: address.postalCode }),
+        addressRegion: address.region,
+        addressCountry: "ZA",
+      },
+      areaServed: [address.city, address.region],
+    }),
+    ...(CONTACT.phone && { telephone: CONTACT.phone.href.slice(4) }),
+    ...(SITE.email && { email: SITE.email }),
+    availableLanguage: SITE.languageNames,
+    founder: { "@type": "Person", name: SITE.practitioner, jobTitle: SITE.role },
   };
 }
 
 export const websiteSchema = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": `${siteUrl()}/#website`,
-  name: BRAND,
+  "@id": abs("/#website"),
+  name: SITE.practitioner,
   url: siteUrl(),
   inLanguage: "en-ZA",
-  publisher: { "@id": `${siteUrl()}/#practice` },
-});
-
-export const faqSchema = () => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  publisher: { "@id": abs("/#practice") },
 });
 
 export const breadcrumbSchema = (trail: { name: string; path: string }[]) => ({
@@ -72,15 +74,22 @@ export const breadcrumbSchema = (trail: { name: string; path: string }[]) => ({
   itemListElement: [{ name: "Home", path: "/" }, ...trail].map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: abs(t.path) })),
 });
 
-export const articleSchema = (post: Post) => ({
+export const serviceSchema = (service: Service, path: string) => ({
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: post.title,
-  description: post.excerpt,
-  datePublished: post.date,
+  "@type": "Service",
+  name: service.title,
+  description: service.summary,
+  url: abs(path),
+  provider: { "@id": abs("/#practice") },
+  availableChannel: { "@type": "ServiceChannel", serviceUrl: abs(service.enquiry ? "/contact" : "/book"), availableLanguage: SITE.languageNames },
+});
+
+export const articleSchema = (article: Article, path: string) => ({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: article.title,
+  description: article.description,
   inLanguage: "en-ZA",
-  mainEntityOfPage: abs(`/blog/${post.slug}`),
-  image: abs("/opengraph-image"),
-  author: isReal(SITE.practitioner) ? { "@type": "Person", name: SITE.practitioner } : { "@id": `${siteUrl()}/#practice` },
-  publisher: { "@id": `${siteUrl()}/#practice` },
+  mainEntityOfPage: abs(path),
+  publisher: { "@id": abs("/#practice") },
 });

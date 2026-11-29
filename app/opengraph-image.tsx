@@ -1,21 +1,19 @@
 import { ImageResponse } from "next/og";
-import { BRAND, SERVICE_AREAS } from "@/lib/site";
+import { LOCATION, SITE } from "@/lib/site";
 
-export const alt = "Trauma-informed psychotherapy in Randburg, Johannesburg, Sandton and Gauteng";
+export const alt = SITE.practitioner;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Share card for WhatsApp, Facebook, LinkedIn and Google. Colours are the globals.css tokens: sage-900 #173a2f, ivory #f7f3ea, gold.
 export default function OpengraphImage() {
+  const { canvas, ink, primary, primarySoft, accent } = SITE.palette;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#173a2f", color: "#f7f3ea", padding: 80 }}>
-        <div style={{ display: "flex", fontSize: 30, letterSpacing: 4, textTransform: "uppercase", color: "#d9b96a" }}>{BRAND}</div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 76, lineHeight: 1.1, fontWeight: 700 }}>Psychologist in Randburg, Johannesburg &amp; Sandton</div>
-          <div style={{ display: "flex", marginTop: 24, fontSize: 34, color: "#cfd9d3" }}>Trauma-informed therapy. Book online.</div>
-        </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#d9b96a" }}>{SERVICE_AREAS.slice(0, 5).join("  ·  ")}</div>
+      <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", flexDirection: "column", justifyContent: "center", background: canvas, color: ink, padding: 84 }}>
+        <div style={{ display: "flex", position: "absolute", top: -100, right: -200, width: 500, height: 830, borderRadius: 320, border: `30px solid ${accent}`, background: primarySoft }} />
+        <div style={{ display: "flex", fontSize: 33, color: primary, marginBottom: 16 }}>{SITE.role}{LOCATION && ` · ${LOCATION}`}</div>
+        <div style={{ display: "flex", maxWidth: 820, fontSize: 80, lineHeight: 1.1, fontWeight: 700 }}>{SITE.practitioner}</div>
+        <div style={{ display: "flex", maxWidth: 770, marginTop: 28, fontSize: 33 }}>{SITE.introduction}</div>
       </div>
     ),
     size,

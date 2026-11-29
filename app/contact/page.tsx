@@ -1,74 +1,47 @@
-import { SERVICE_AREAS, SITE } from "@/lib/site";
-import { JsonLd } from "@/components/site/json-ld";
+import Link from "next/link";
+import { ADDRESS, CONTACT, LOCATION, MAP_URL, SITE } from "@/lib/site";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
-import { PageIntro, Placeholder } from "@/components/site/parts";
-import { buttonClass, LinkButton } from "@/components/ui/button";
-import { Icon, type IconName } from "@/components/ui/icon";
+import { CONTAINER, PageIntro } from "@/components/site/parts";
+import { LinkButton } from "@/components/ui/button";
+import { cx } from "@/lib/cx";
 
-export const metadata = pageMeta("/contact", "Contact a psychologist in Randburg, Johannesburg", "Call, email or book online with a psychologist serving Randburg, Johannesburg, Sandton and Gauteng. Find the rooms, hours and what happens after you reach out.");
-
-const CONTAINER = "mx-auto max-w-6xl px-4 sm:px-8";
-
-const NEXT = [
-  { title: "We reply within a working day", text: "A short, personal answer, not an automated one." },
-  { title: "A brief, no-pressure chat", text: "You tell us what you are looking for; we tell you honestly whether we can help." },
-  { title: "Book when you are ready", text: "Choose a session online, or let us help you find a time." },
-];
+export const metadata = pageMeta("/contact", LOCATION ? `Contact your psychologist in ${LOCATION}` : "Contact the practice", "Contact the practice about appointments, fees, access and how to get to your session.");
 
 export default function Contact() {
-  const ways: { icon: IconName; label: string; value: string; href: string }[] = [
-    { icon: "send", label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-    { icon: "phone", label: "Call", value: SITE.phone, href: SITE.phoneHref },
-  ];
   return (
     <SiteShell>
       <JsonLd data={breadcrumbSchema([{ name: "Contact", path: "/contact" }])} />
-      <PageIntro title="Take the first step. We will meet you there.">
-        Not sure where to start? That is a perfectly good place. Reach out in whichever way feels easiest.
-      </PageIntro>
-
-      <section className={`${CONTAINER} grid gap-12 py-16 lg:grid-cols-[1fr_1fr] lg:py-24`}>
-        <div className="reveal">
-          <ul className="flex flex-col gap-3">
-            {ways.map((w) => (
-              <li key={w.label}>
-                <a href={w.href} className="group flex items-center gap-4 rounded-card border border-line bg-surface p-5 text-ink no-underline transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-gold-400 hover:text-ink hover:shadow-[var(--shadow-lift)]">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-100 text-lg text-gold-700 ring-1 ring-gold-200"><Icon name={w.icon} /></span>
-                  <span>
-                    <span className="block text-sm text-ink-muted">{w.label}</span>
-                    <span className="block font-display text-lg font-semibold text-sage-900">{w.value}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div><dt className="font-medium text-sage-900">Rooms</dt><dd className="text-ink-muted">{SITE.location}</dd></div>
-            <div><dt className="font-medium text-sage-900">Hours</dt><dd className="text-ink-muted">{SITE.hours}</dd></div>
-            <div className="sm:col-span-2"><dt className="font-medium text-sage-900">Areas we serve</dt><dd className="text-ink-muted">{SERVICE_AREAS.join(", ")} and the rest of Gauteng.</dd></div>
-          </dl>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <LinkButton href="/book">Book online</LinkButton>
-            <a href={`mailto:${SITE.email}?subject=Enquiry`} className={buttonClass("secondary")}>Send an email</a>
+      <PageIntro title="Contact and appointments">Get in touch about availability, your preferred language or help choosing a service.</PageIntro>
+      <div className={cx(CONTAINER, "grid gap-10 py-10 sm:py-14", ADDRESS && "md:grid-cols-[1.2fr_0.8fr]")}>
+        <section>
+          <h2 className="text-2xl">Arrange an appointment</h2>
+          <p className="mt-3 max-w-prose text-ink-muted">See session options and prices online. If the service you need is missing from the booking page, contact the practice first.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <LinkButton href="/book">See available sessions</LinkButton>
+            {CONTACT.whatsApp && <a href={CONTACT.whatsApp} className="self-center font-semibold underline" rel="noreferrer">WhatsApp the practice</a>}
           </div>
-        </div>
-        <Placeholder label="Map or photograph of the practice entrance" className="reveal min-h-72 rounded-card" />
-      </section>
-
-      <section className="on-dark bg-sage-900 text-sage-100">
-        <div className={`${CONTAINER} py-16 lg:py-20`}>
-          <h2 className="reveal text-3xl text-white sm:text-4xl">What happens after you reach out</h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-3">
-            {NEXT.map((n, i) => (
-              <li key={n.title} className="reveal border-t border-gold-400/50 pt-4">
-                <h3 className="text-lg text-white"><span className="sr-only">Step {i + 1}: </span>{n.title}</h3>
-                <p className="mt-2 text-sage-300">{n.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+          {(CONTACT.email || CONTACT.phone) && (
+            <>
+              <ul className="mt-6 space-y-2">
+                {CONTACT.email && <li>Email <a href={CONTACT.email} className="break-all font-medium underline">{SITE.email}</a></li>}
+                {CONTACT.phone && <li>Call <a href={CONTACT.phone.href} className="font-medium underline">{CONTACT.phone.label}</a></li>}
+              </ul>
+              <p className="mt-4 max-w-prose text-sm text-ink-muted">For an initial enquiry, share your name, a way to reach you and your scheduling preferences. Keep diagnoses, medical aid numbers and reports for the secure intake process. <Link href="/privacy" className="underline">Website privacy</Link></p>
+            </>
+          )}
+        </section>
+        {ADDRESS && MAP_URL && (
+          <section className="rounded-card border border-line bg-surface p-6">
+            <h2 className="text-2xl">Visiting the practice</h2>
+            <address className="mt-3 text-ink-muted not-italic">{ADDRESS}</address>
+            {SITE.hours && <p className="mt-2 text-ink-muted">{SITE.hours}</p>}
+            <p className="mt-3 text-ink-muted">Use the instructions in your appointment confirmation for the exact entrance.</p>
+            <a href={MAP_URL} className="mt-4 inline-block font-semibold underline">Get directions</a>
+          </section>
+        )}
+      </div>
     </SiteShell>
   );
 }

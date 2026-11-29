@@ -134,7 +134,9 @@ describe("every table and RPC call in the settings code", () => {
 describe("inactive session types stay out of booking", () => {
   it("every place patients or staff choose a session type to book filters on active, and so does the database", () => {
     const book = strip(read("app", "(public)", "book", "page.tsx"));
-    expect(book).toMatch(/from\("session_types"\)[^;]*\.eq\("active", true\)/);
+    expect(book).toMatch(/await listPublicSessions\(sb\)/);
+    expect(strip(read("app", "fees", "page.tsx"))).toMatch(/await listPublicSessions\(\)/);
+    expect(strip(read("lib", "booking", "public-sessions.ts"))).toMatch(/from\("session_types"\)[^;]*\.eq\("active", true\)/);
     expect(strip(read("app", "app", "calendar", "new", "page.tsx"))).toMatch(/from\("session_types"\)[^;]*\.eq\("active", true\)/);
     expect(strip(read("lib", "booking", "availability.ts"))).toMatch(/if \(!opts\.includeInactive\) \w+ = \w+\.eq\("active", true\)/); // the filter stays unless a caller explicitly opts out
     expect(read("supabase", "migrations", "0008_booking_hardening.sql")).toContain("from session_types where id = p_type and active");

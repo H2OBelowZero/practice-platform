@@ -10,7 +10,7 @@ const INSIDE: { icon: IconName; text: string }[] = [
   { icon: "calendar", text: "Your appointments, to book, move or cancel" },
   { icon: "doc", text: "Intake and consent forms, completed in your own time" },
   { icon: "card", text: "Invoices and receipts, with secure online payment" },
-  { icon: "shield", text: "Everything private, and visible only to you and your psychologist" },
+  { icon: "shield", text: "A secure space for information the practice shares with you" },
 ];
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; reset?: string }> }) {

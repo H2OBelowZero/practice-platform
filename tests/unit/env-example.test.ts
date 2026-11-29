@@ -60,7 +60,7 @@ describe(".env.example", () => {
 
   it("lists no secret value: every assignment is empty or a harmless local default", () => {
     const filled = [...example.matchAll(/^([A-Z][A-Z0-9_]+)=(.+)$/gm)].map((m) => `${m[1]}=${m[2]}`);
-    expect(filled.sort()).toEqual(["APP_URL=http://localhost:3000", "PAYFAST_SANDBOX=true"]);
+    expect(filled.sort()).toEqual(["APP_URL=http://localhost:3000", "PAYFAST_SANDBOX=true", "PRACTICE_SITE=nkala"]);
   });
 
   it("the scanner finds a variable that is not documented (self-test)", () => {

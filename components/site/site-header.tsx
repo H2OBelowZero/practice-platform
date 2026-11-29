@@ -4,14 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cx } from "@/lib/cx";
-import { BRAND_SHORT, BRAND_TAGLINE, NAV } from "@/lib/site";
 import { buttonClass } from "@/components/ui/button";
-import { Wordmark } from "@/components/shell/ornament";
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
-/** Sticky header: five page links, the client portal and a Book action. Below lg the links fold into a menu that closes on navigation and Escape. */
-export function SiteHeader() {
+export function SiteHeader({ name, role, nav }: {
+  name: string;
+  role: string;
+  nav: readonly { href: string; label: string }[];
+}) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
@@ -23,7 +24,7 @@ export function SiteHeader() {
   }, [open]);
 
   const link = (href: string, label: string, mobile?: boolean) => (
-    <Link key={href} href={href} aria-current={isActive(path, href) ? "page" : undefined}
+    <Link key={href} href={href} onClick={mobile ? () => setOpen(false) : undefined} aria-current={isActive(path, href) ? "page" : undefined}
           className={cx("group relative text-[0.95rem] font-medium no-underline transition-colors duration-200",
             isActive(path, href) ? "text-sage-900" : "text-ink-muted hover:text-sage-900",
             mobile ? "block rounded-xl px-3 py-3 text-lg hover:bg-sage-100 aria-[current=page]:bg-gold-100" : "px-1 py-2")}>
@@ -35,15 +36,18 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
-        <Link href="/" className="min-w-0 text-[0.8rem] no-underline sm:text-base"><Wordmark name={BRAND_SHORT} tagline={BRAND_TAGLINE} /></Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">{NAV.map((n) => link(n.href, n.label))}</nav>
+      <div className="mx-auto flex min-h-18 max-w-6xl items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8">
+        <Link href="/" className="min-w-0 no-underline">
+          <span className="block font-display text-sm leading-tight font-semibold text-ink sm:text-lg">{name}</span>
+          <span className="mt-1 block text-xs leading-tight text-sage-700">{role}</span>
+        </Link>
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">{nav.map((n) => link(n.href, n.label))}</nav>
         <div className="flex items-center gap-2">
           {/* Wrapped, not `hidden` on the link: buttonClass sets inline-flex, which wins over a bare `hidden`. */}
           <span className="hidden sm:block"><Link href="/login" className={buttonClass("secondary", "px-4")}>Client portal</Link></span>
-          <Link href="/book" className={buttonClass("primary", "px-4")}>Book</Link>
+          <Link href="/book" className={buttonClass("primary", "px-3 sm:px-4")}>Book</Link>
           <span className="lg:hidden">
-            <button type="button" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)} className={buttonClass("quiet", "px-3")}>
+            <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)} className={buttonClass("quiet", "px-2 sm:px-3")}>
               <svg viewBox="0 0 16 16" width="1.2em" height="1.2em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <path d={open ? "M4 4l8 8M12 4l-8 8" : "M2.5 5h11M2.5 11h11"} />
               </svg>
@@ -52,14 +56,12 @@ export function SiteHeader() {
           </span>
         </div>
       </div>
-      {open && (
-        <nav id="site-menu" aria-label="Menu" className="page-enter border-t border-line/70 bg-canvas px-4 pb-4 pt-2 sm:px-8 lg:hidden">
+        <nav id="site-menu" hidden={!open} aria-label="Menu" className="border-t border-line/70 bg-canvas px-4 pb-4 pt-2 sm:px-8 lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col">
-            {NAV.map((n) => link(n.href, n.label, true))}
+            {nav.map((n) => link(n.href, n.label, true))}
             <div className="mt-3 sm:hidden"><Link href="/login" className={buttonClass("secondary", "w-full")}>Client portal</Link></div>
           </div>
         </nav>
-      )}
     </header>
   );
 }

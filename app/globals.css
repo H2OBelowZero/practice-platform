@@ -1,53 +1,34 @@
 @import "tailwindcss";
 
-/*
- * Design tokens. Direction: deep forest green, warm ivory and muted gold. Calm, considered, professional.
- * Light theme only on purpose: the ivory surface is part of the brand.
- * The `sage-*` names are kept from the first palette (55 call sites); they now hold the forest greens.
- *
- * Contrast (WCAG 2.x, computed): every text/background pair used by the components is AA (>= 4.5:1), large text and
- * UI boundaries >= 3:1.
- *   ink        #1f2a26 on canvas #f7f3ea ... 13.4
- *   ink-muted  #5a625d on canvas ........... 5.7   on sunk #efe9dc ... 5.2   on white ... 6.3
- *   white on sage-700 #24513f (primary button) .. 9.0     white on sage-800 hover #1e4639 ... 10.6
- *   sage-700 text on canvas ................ 8.2
- *   blue-700 #2f5e5a (links, focus ring) on canvas ... 6.6   on white ... 7.3
- *   gold-700 #7a5b1e on canvas ............. 5.7   on gold-100 ... 5.4
- *   sage-900 #173a2f on gold-200 (active nav) ... 8.9
- *   sidebar: #e7efe9 on #173a2f ... 10.7, #b9cbbf on #173a2f ... 7.3, gold-400 on #173a2f ... 5.9
- *   notice/chip text on its tint: success 9.5, info 8.4, warning 6.1, danger 7.4, neutral 6.9
- *   input border #857d6c on canvas ......... 3.7 (non-text contrast >= 3)
- * gold-400/500 and sage-500 are decoration only on light surfaces: they never carry text there.
- */
+/* Practice profiles supply the palette. Existing utility names are shared across the site, booking and workspaces. */
 @theme {
-  --color-canvas: #f7f3ea;
-  --color-surface: #ffffff;
-  --color-sunk: #efe9dc;
-  --color-line: #e5ddcb;
-  --color-line-strong: #857d6c;
-  --color-ink: #1f2a26;
-  --color-ink-muted: #5a625d;
+  --color-canvas: var(--practice-canvas, #f5f4ef);
+  --color-surface: var(--practice-surface, #fffefa);
+  --color-sunk: var(--practice-inset, #ede7f2);
+  --color-line: var(--practice-border, #ded5e6);
+  --color-line-strong: var(--practice-inputBorder, #83778d);
+  --color-ink: var(--practice-ink, #22202c);
+  --color-ink-muted: var(--practice-muted, #5c5365);
 
-  --color-sage-100: #e7efe9;
-  --color-sage-200: #d6e4db;
-  --color-sage-300: #b9cbbf;
-  --color-sage-500: #6f9583;
-  --color-sage-700: #24513f;
-  --color-sage-800: #1e4639;
-  --color-sage-900: #173a2f;
-  --color-sage-950: #102a22;
+  --color-sage-100: var(--practice-primaryTint, #efe8f5);
+  --color-sage-200: var(--practice-primarySoft, #e1d4ed);
+  --color-sage-300: var(--practice-onDark, #d8c9e4);
+  --color-sage-500: var(--practice-primaryMid, #8365ad);
+  --color-sage-700: var(--practice-primary, #674a9a);
+  --color-sage-800: var(--practice-primaryHover, #51377d);
+  --color-sage-900: var(--practice-dark, #342641);
+  --color-sage-950: var(--practice-darkest, #2b2d3c);
 
-  --color-gold-100: #f6eedc;
-  --color-gold-200: #ead8af;
-  --color-gold-400: #cfae6b;
-  --color-gold-500: #b8924a;
-  --color-gold-700: #7a5b1e;
+  --color-gold-100: var(--practice-accentTint, #f2eaf7);
+  --color-gold-200: var(--practice-accentSoft, #e5d6f1);
+  --color-gold-400: var(--practice-accent, #b496d2);
+  --color-gold-500: var(--practice-accentStrong, #9a79bd);
+  --color-gold-700: var(--practice-accentInk, #674a90);
 
-  --color-blue-100: #e5ecec;
-  --color-blue-500: #5f8a87;
-  --color-blue-700: #2f5e5a;
-  --color-blue-800: #224845;
-
+  --color-blue-100: var(--color-sage-100);
+  --color-blue-500: var(--color-sage-500);
+  --color-blue-700: var(--color-sage-700);
+  --color-blue-800: var(--color-sage-800);
   --color-danger: #9b2c2c;
   --color-danger-strong: #8f2626;
   --color-danger-tint: #fbeceb;
@@ -56,15 +37,14 @@
   --color-grey-ink: #4a4f55;
   --color-grey-tint: #ecebe7;
 
-  /* Self-hosted by next/font in app/layout.tsx (no runtime requests to Google; CSP font-src 'self' holds). */
-  --font-sans: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-heading), var(--font-body), system-ui, sans-serif;
-  --font-script: var(--font-flourish), "Segoe Script", cursive;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-script: "Segoe Script", cursive;
   --font-serif: var(--font-display);
 
   --radius-card: 16px;
-  --shadow-card: 0 1px 2px rgb(23 58 47 / 0.04);
-  --shadow-lift: 0 2px 4px rgb(23 58 47 / 0.04), 0 12px 28px -8px rgb(23 58 47 / 0.14);
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--color-sage-950) 4%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in srgb, var(--color-sage-950) 4%, transparent), 0 12px 28px -8px color-mix(in srgb, var(--color-sage-950) 14%, transparent);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-rise: rise 560ms var(--ease-out-expo) both;
@@ -116,7 +96,7 @@
 ::selection { background: var(--color-gold-200); color: var(--color-sage-950); }
 
 /* ---- Motion ----
- * One authored moment: the gold linework in the sidebar and the public pages draws itself once on load (.draw).
+ * One authored moment: the accent linework in the sidebar and the public pages draws itself once on load (.draw).
  * Everything else is continuity and feedback: each page settles in on navigation (.page-enter, the template.tsx files under app/app and app/portal),
  * the dashboard tiles arrive as one short list (.stagger, capped at 6 x 45ms), and hover/press states acknowledge the pointer. */
 @keyframes rise {
@@ -140,7 +120,7 @@
 .draw path:nth-child(3) { animation-delay: 560ms; }
 .draw .fill { animation: fade 900ms ease-out 900ms both; }
 
-/* Hoverable cards (dashboard tiles): lift on a soft shadow, gold edge. */
+/* Hoverable cards (dashboard tiles): lift on a soft shadow, accent edge. */
 .lift { transition: transform 260ms var(--ease-out-expo), box-shadow 260ms var(--ease-out-expo), border-color 200ms, background-color 200ms; }
 .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--color-gold-200); }
 .lift:active { transform: translateY(0); transition-duration: 100ms; }

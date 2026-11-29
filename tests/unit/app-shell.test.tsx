@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
+vi.hoisted(() => {
+  vi.stubEnv("PRACTICE_SITE", "nkala");
+  vi.stubEnv("PRACTICE_SITE_NOINDEX", "false");
+});
 vi.mock("@/lib/practice", () => ({ getCrisisText: async () => "crisis text" }));
 vi.mock("@/app/globals.css", () => ({})); // global-error.tsx imports the stylesheet; Vite would run PostCSS on it
 
@@ -42,7 +46,7 @@ describe("robots and manifest", () => {
   });
   it("manifest is standalone with token colours and an svg icon", () => {
     const m = manifest();
-    expect(m).toMatchObject({ name: "Dr. Nkala Psychology and Consulting Practice", display: "standalone", background_color: "#f7f3ea", theme_color: "#173a2f" });
-    expect(m.icons?.[0].src).toBe("/icon.svg");
+    expect(m).toMatchObject({ name: "Zusiphe Nkala", display: "standalone", background_color: "#f5f4ef", theme_color: "#342641" });
+    expect(m.icons?.[0].src).toBe("/icon");
   });
 });

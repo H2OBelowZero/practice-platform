@@ -1,167 +1,94 @@
-import Image from "next/image";
 import Link from "next/link";
-import { AREAS, SERVICE_AREAS, SITE, STAGES } from "@/lib/site";
+import { ADDRESS, LOCATION, MAP_URL, SITE, articlePath } from "@/lib/site";
+import { DEFAULT_DESCRIPTION, PRACTICE_TITLE, pageMeta, practiceSchema, websiteSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
-import { pageMeta, practiceSchema, websiteSchema } from "@/lib/seo";
 import { SiteShell } from "@/components/site/site-shell";
-import { Arcs, CtaBand, Portrait } from "@/components/site/parts";
-import { Sprig } from "@/components/shell/ornament";
+import { CONTAINER, Portrait, ServiceList } from "@/components/site/parts";
 import { LinkButton } from "@/components/ui/button";
-import { Icon, type IconName } from "@/components/ui/icon";
+import { cx } from "@/lib/cx";
 
-const STEPS: { icon: IconName; title: string; text: string }[] = [
-  { icon: "calendar", title: "Choose a time", text: "See the sessions on offer and pick a time that suits you. No account is needed to look." },
-  { icon: "doc", title: "Complete your forms", text: "Fill in your intake and consent forms in your own time, before your first visit." },
-  { icon: "card", title: "Pay securely", text: "Receive invoices and pay online, or keep a record of other payments." },
-];
-
-export const metadata = pageMeta("/", "Psychologist in Randburg & Johannesburg | Trauma-informed therapy", "Trauma-informed psychotherapy for adults in Randburg, Johannesburg, Sandton and across Gauteng. Book online, complete your forms securely and claim from your medical aid.", { title: { absolute: "Psychologist in Randburg & Johannesburg | Trauma-informed therapy" } });
-
-const CONTAINER = "mx-auto max-w-6xl px-4 sm:px-8";
+export const metadata = pageMeta("/", PRACTICE_TITLE, DEFAULT_DESCRIPTION);
 
 export default function Home() {
+  const featured = SITE.services.filter((service) => service.featured);
+  const primaryServices = featured.length ? featured : SITE.services;
+  const resources = SITE.articles.slice(0, 2);
+
   return (
     <SiteShell>
       <JsonLd data={[practiceSchema(), websiteSchema()]} />
-      <section className="relative overflow-hidden">
-        <Arcs className="absolute -bottom-16 -left-24 w-[38rem] max-w-[95vw] -scale-x-100" />
-        <div className={`${CONTAINER} relative grid gap-12 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24`}>
-          <div className="hero-in">
-            <p className="mb-4 text-sm font-medium uppercase tracking-[0.18em] text-gold-700">Psychologist in Randburg, Johannesburg &amp; Sandton</p>
-            <h1 className="text-[2.5rem] leading-[1.08] sm:text-6xl">
-              Look back with care.<br />Live fully now.<br /><span className="text-sage-700">Grow toward what&rsquo;s next.</span>
-            </h1>
-            <p className="mt-6 max-w-lg text-lg text-ink-muted">
-              Thoughtful, trauma-informed psychotherapy for adults in Randburg, Johannesburg, Sandton and across Gauteng, in a calm and private space. Book online, complete your forms and manage your payments in one place.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+      <section className="overflow-hidden border-b border-line">
+        <div className={cx(CONTAINER, "grid items-center gap-10 pt-12 pb-12 sm:pt-16 sm:pb-16", SITE.portrait && "md:grid-cols-[1.3fr_1fr]")}>
+          <div>
+            <p className="mb-5 font-medium text-sage-700">{SITE.role}{LOCATION && <span> · {LOCATION}</span>}</p>
+            <h1 className="max-w-[12ch] text-[clamp(3rem,7vw,5.65rem)] leading-[1.02] tracking-[-0.055em]">{SITE.headline}</h1>
+            <p className="mt-5 max-w-xl text-xl text-ink-muted">{SITE.introduction}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <LinkButton href="/book">Book an appointment</LinkButton>
-              <LinkButton href="/about" variant="secondary">Meet your psychologist</LinkButton>
+              <LinkButton href="/contact" variant="secondary">Contact the practice</LinkButton>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-sage-900">
-              {["Confidential", "Trauma-informed", "Culturally responsive"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><Icon name="check" className="text-gold-700" />{t}</li>
-              ))}
+            <p className="mt-6 text-sm leading-relaxed">
+              <Link href="/languages" className="font-medium underline">{SITE.languageNames.join(" · ")}</Link>
+            </p>
+          </div>
+          {SITE.portrait && (
+            <div className="mx-auto w-full max-w-[25rem] md:justify-self-end">
+              <div className="relative isolate">
+                <div aria-hidden="true" className="absolute -inset-2 -z-10 rounded-t-[48%] rounded-b-[2.5rem] border-2 border-gold-400" />
+                <Portrait priority />
+              </div>
+              <Link href="/about" className="mt-5 block text-center text-sm font-semibold underline">{SITE.practitioner}</Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className={cx(CONTAINER, "grid gap-7 py-12 md:grid-cols-[0.7fr_1.5fr] md:gap-12 sm:py-16")} aria-labelledby="home-services">
+        <div>
+          <h2 id="home-services" className="text-3xl sm:text-4xl">How the practice can help</h2>
+          <Link href="/practices" className="mt-4 inline-block font-semibold underline">Explore all services</Link>
+        </div>
+        <ServiceList services={primaryServices} />
+      </section>
+
+      <section className="border-y border-line bg-sage-100" aria-labelledby="home-first">
+        <div className={cx(CONTAINER, "grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]")}>
+          <div>
+            <h2 id="home-first" className="text-3xl sm:text-4xl">Your first appointment</h2>
+            <ol className="mt-6 space-y-5">
+              <li><h3>Choose a session or get in touch</h3><p className="mt-1 max-w-prose text-ink-muted">See session options and prices before creating an account. Contact the practice to ask about a service you can’t see online.</p></li>
+              <li><h3>Check your confirmation</h3><p className="mt-1 max-w-prose text-ink-muted">The practice will let you know how to attend and whether you need to complete anything in the secure portal.</p></li>
+              <li><h3>Meet your psychologist</h3><p className="mt-1 max-w-prose text-ink-muted">You’ll have time to talk about what brought you in and ask questions about confidentiality, fees and next steps.</p></li>
+            </ol>
+          </div>
+          <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+            <h3 className="text-2xl">Before you book</h3>
+            <ul className="mt-4 divide-y divide-line">
+              <li><Link className="inline-block py-3 font-medium underline" href="/fees">Session fees and medical aid</Link></li>
+              <li><Link className="inline-block py-3 font-medium underline" href="/faq">Confidentiality and common questions</Link></li>
+              <li><Link className="inline-block py-3 font-medium underline" href="/referrals">Information for referring professionals</Link></li>
             </ul>
-          </div>
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <Portrait alt={`${SITE.practitioner}, clinical psychologist`} priority className="w-full" />
-            <figure className="absolute -bottom-6 -left-2 flex max-w-[17rem] items-center gap-3 rounded-card bg-sage-900 px-5 py-4 text-sage-100 shadow-[var(--shadow-lift)] sm:-left-8">
-              <Sprig className="text-3xl text-gold-400" />
-              <p className="font-script text-2xl leading-tight text-gold-200">Small steps create meaningful change.</p>
-            </figure>
+            {ADDRESS && MAP_URL && <p className="mt-5 text-sm text-ink-muted">In-person appointments at <a href={MAP_URL} className="underline">{ADDRESS}</a>.</p>}
           </div>
         </div>
       </section>
 
-      <section className="on-dark bg-sage-900 py-14 text-center lg:py-20">
-        <div className={`${CONTAINER} reveal`}>
-          <p className="mx-auto max-w-3xl font-script text-4xl leading-tight text-gold-200 sm:text-6xl">Looking back is not going backwards.</p>
-          <p className="mx-auto mt-5 max-w-xl text-sage-300">Sometimes the way forward runs through what we left behind. We go there together, carefully, and only as far as you choose.</p>
-        </div>
-      </section>
-
-      <section className={`${CONTAINER} grid gap-12 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-28`}>
-        <div className="reveal lg:sticky lg:top-28 lg:self-start">
-          <h2 className="text-3xl sm:text-4xl">One story, three tenses.</h2>
-          <p className="mt-4 max-w-md text-ink-muted">Healing is not a straight line, but it has a shape. Here is how the work usually unfolds, from understanding to choosing.</p>
-          <LinkButton href="/about" variant="secondary" className="mt-6">Discover our approach</LinkButton>
-        </div>
-        <ol className="thread relative flex flex-col gap-14 pl-12">
-          {STAGES.map((s) => (
-            <li key={s.title} className="reveal relative">
-              <span aria-hidden="true" className="absolute -left-12 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-canvas ring-2 ring-gold-500">
-                <span className="h-2 w-2 rounded-full bg-gold-500" />
-              </span>
-              <h3 className="text-2xl sm:text-3xl">{s.title}</h3>
-              <p className="mt-3 max-w-lg text-lg text-ink-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="border-y border-line/70 bg-surface">
-        <div className={`${CONTAINER} py-16 lg:py-24`}>
-          <div className="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-xl">
-              <h2 className="text-3xl sm:text-4xl">Therapy that meets you where you are.</h2>
-              <p className="mt-4 text-ink-muted">A safe, collaborative and nonjudgmental space to explore what is weighing on you. Start with what feels closest.</p>
-            </div>
-            <LinkButton href="/practices" variant="secondary" className="shrink-0">Explore psychotherapy</LinkButton>
+      {resources.length > 0 && (
+        <section className={cx(CONTAINER, "grid gap-6 py-12 md:grid-cols-[0.7fr_1.5fr] md:gap-12 sm:py-16")} aria-labelledby="home-resources">
+          <div>
+            <h2 id="home-resources" className="text-3xl sm:text-4xl">Resources</h2>
+            <Link href="/blog" className="mt-4 inline-block font-semibold underline">Browse all resources</Link>
           </div>
-          <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
-            {AREAS.map((a) => (
-              <li key={a.slug} className="border-t border-line">
-                <Link href={`/practices#${a.slug}`} className="group -mx-3 flex items-start justify-between gap-4 rounded-xl px-3 py-6 text-ink no-underline transition-colors duration-200 hover:bg-gold-100/60 hover:text-ink">
-                  <span>
-                    <span className="block font-display text-xl font-semibold text-sage-900">{a.title}</span>
-                    <span className="mt-1 block text-ink-muted">{a.short}</span>
-                  </span>
-                  <span aria-hidden="true" className="mt-1 text-gold-700 transition-transform duration-300 ease-out group-hover:translate-x-1.5">&rarr;</span>
-                </Link>
+          <ul className="divide-y divide-line border-y border-line">
+            {resources.map((article) => (
+              <li key={article.slug} className="py-4">
+                <Link href={articlePath(article.slug)} className="font-semibold underline">{article.title}</Link>
+                <p className="mt-1 text-base text-ink-muted">{article.description}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section className="on-dark relative overflow-hidden bg-sage-900 text-sage-100">
-        <div className={`${CONTAINER} grid gap-12 py-16 lg:grid-cols-2 lg:items-center lg:py-24`}>
-          <div className="reveal overflow-hidden rounded-[1.75rem] shadow-[0_18px_40px_-14px_rgb(0_0_0/0.5)] ring-1 ring-gold-400/40">
-            <Image src="/images/therapy-session.webp" alt="A client talking with their psychologist during a therapy session" width={1537} height={1023}
-                   sizes="(min-width: 1024px) 34rem, 100vw" className="aspect-[4/3] w-full object-cover object-[45%_50%]" />
-          </div>
-          <div className="reveal">
-            <h2 className="text-3xl text-white sm:text-4xl">A collaborative approach to healing.</h2>
-            <p className="mt-4 max-w-lg text-sage-300">Every person arrives with a different story, so the work is shaped around yours. It draws on evidence-based practice and stays flexible as you change.</p>
-            <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-              <div className="border-t border-gold-400/50 pt-4">
-                <dt className="font-display text-lg font-semibold text-white">Trauma-informed</dt>
-                <dd className="mt-1 text-sage-300">Safety, choice and pacing come first, so you never have to relive more than you are ready to.</dd>
-              </div>
-              <div className="border-t border-gold-400/50 pt-4">
-                <dt className="font-display text-lg font-semibold text-white">Culturally responsive</dt>
-                <dd className="mt-1 text-sage-300">Your background, language and beliefs are part of the work, not something to work around.</dd>
-              </div>
-            </dl>
-            <LinkButton href="/practices" variant="secondary" className="mt-8">Explore our practice</LinkButton>
-          </div>
-        </div>
-      </section>
-
-      <section className={`${CONTAINER} py-16 lg:py-24`}>
-        <div className="reveal grid gap-10 rounded-card bg-sunk p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
-            <h2 className="text-3xl">A calm, simple way to book your session.</h2>
-            <p className="mt-3 max-w-md text-ink-muted">Already a client? Your appointments, forms and payments are waiting in your private portal.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <LinkButton href="/book">Book an appointment</LinkButton>
-              <LinkButton href="/login" variant="secondary">Sign in to your portal</LinkButton>
-            </div>
-          </div>
-          <ol className="flex flex-col gap-5">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-100 text-lg text-gold-700 ring-1 ring-gold-200"><Icon name={s.icon} /></span>
-                <div>
-                  <h3><span className="sr-only">Step {i + 1}: </span>{s.title}</h3>
-                  <p className="text-ink-muted">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className={`${CONTAINER} pb-16 lg:pb-24`}>
-        <div className="reveal max-w-3xl">
-          <h2 className="text-3xl sm:text-4xl">Psychotherapy in Randburg, Johannesburg, Sandton and across Gauteng.</h2>
-          <p className="mt-4 text-lg text-ink-muted">Clients come to us from {SERVICE_AREAS.slice(0, -1).join(", ")} and {SERVICE_AREAS[SERVICE_AREAS.length - 1]}, and from across Gauteng. Many can claim from their medical aid. Fees and claiming are explained before you book.</p>
-          <LinkButton href="/contact" variant="secondary" className="mt-6">Find the rooms in Randburg</LinkButton>
-        </div>
-      </section>
-
-      <CtaBand note="We see you." title="Your life. Your journey." text="Take the next step in your healing and self-discovery." />
+        </section>
+      )}
     </SiteShell>
   );
 }

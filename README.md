@@ -4,6 +4,8 @@ Practice-management web app for a private psychologist practice in South Africa:
 
 Where to read what: this README is the map and the runbook (build, test, deploy, go live, operate). `docs/decisions.md` explains the choices in plain language for the practice owner. `docs/reference.md` holds the per-subsystem detail (sign-in, PayFast, notifications, dashboard, security headers, dependencies). The design is in `docs/superpowers/specs/`, the build plan in `docs/superpowers/plans/`.
 
+For a second practice, start with [the client launch runbook](docs/client-launch.md). A deployment selects a public practice profile via `PRACTICE_SITE` and connects to that practice’s own Supabase project.
+
 **Contents:** 1 Status - 2 Architecture and security - 3 Roles - 4 Local development - 5 Testing - 6 Deployment - 7 First staging run checklist - 8 Go-live checklist - 9 Operations - 10 Known limitations - 11 Where things are
 
 ## 1. What this is, and its status
@@ -81,6 +83,7 @@ On Windows, if the repository path contains `&`, `npm run` breaks under `cmd.exe
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | browser and server clients | no (public by design) |
 | `SUPABASE_SERVICE_ROLE_KEY` | audit writes, PayFast ITN, cron worker | **yes** |
 | `APP_URL` | emailed links, PayFast return/notify URLs; required in production | no |
+| `PRACTICE_SITE`, `PRACTICE_SITE_NOINDEX` | public profile and preview indexing; configured per deployment | no |
 | `PAYFAST_MERCHANT_ID` | checkout, ITN merchant check | no |
 | `PAYFAST_MERCHANT_KEY` | checkout | **yes** |
 | `PAYFAST_PASSPHRASE` | checkout and ITN signatures; required outside the sandbox | **yes** |

@@ -5,6 +5,7 @@ import { getSlots } from "@/lib/booking/availability";
 import { BOOKING_ERROR_TEXT, isBookingErrorCode } from "@/lib/booking/errors";
 import { bookingUrl, parseBookParams, startInBookingWindow } from "@/lib/booking/input";
 import { durationLabel, formatLabel } from "@/lib/booking/labels";
+import { listPublicSessions, type PublicSession } from "@/lib/booking/public-sessions";
 import { formatZar } from "@/lib/money";
 import { getPractice } from "@/lib/practice";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -15,13 +16,12 @@ import { Card, Panel } from "@/components/ui/card";
 import { Input } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
 import { PageHeader } from "@/components/ui/page-header";
-import { pageMeta } from "@/lib/seo";
+import { PRACTICE_TITLE, pageMeta } from "@/lib/seo";
 import { ConfirmForm } from "./confirm-form";
 
 // Canonical drops the date/slot query so every booking-step URL consolidates on /book.
-export const metadata = pageMeta("/book", "Book a psychologist appointment online in Randburg", "Choose a session time online with a psychologist serving Randburg, Johannesburg, Sandton and Gauteng. Secure forms and payment, no account needed to look.");
+export const metadata = pageMeta("/book", `Book an appointment – ${PRACTICE_TITLE}`, "See session fees and appointment times before signing in to confirm your booking.");
 
-type SessionType = { id: string; name: string; duration_min: number; fee_cents: number; format: string };
 const STEPS = ["Session", "Date and time", "Your account", "Confirm"];
 
 function Steps({ current }: { current: number }) {
@@ -38,7 +38,7 @@ function Steps({ current }: { current: number }) {
   );
 }
 
-const Summary = ({ type }: { type: SessionType }) => (
+const Summary = ({ type }: { type: PublicSession }) => (
   <p className="mb-6 text-ink-muted">
     <strong className="text-ink">{type.name}</strong>: {durationLabel(type.duration_min)}, {formatLabel(type.format)}, {formatZar(type.fee_cents)}.{" "}
     <Link href="/book">Change session</Link>
@@ -53,9 +53,8 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   const range = bookingDateRange(now);
 
   const sb = await supabaseServer();
-  const { data } = await sb.from("session_types").select("id, name, duration_min, fee_cents, format").eq("active", true).order("name");
-  const types = (data ?? []) as SessionType[];
-  const type = types.find((t) => t.id === typeId);
+  const types = await listPublicSessions(sb);
+  const type = types?.find((t) => t.id === typeId);
   const errorNotice = error && <Notice tone="error">{error}</Notice>;
 
   // ---- step 1: session type ----------------------------------------------------------------------------------------------
@@ -65,8 +64,11 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
         <PageHeader title="Book an appointment" description="Choose the kind of session you would like." />
         <Steps current={1} />
         {errorNotice}
-        {types.length === 0 ? (
-          <Notice tone="info">No sessions are open for online booking right now. Please contact the practice.</Notice>
+        {!types?.length ? (
+          <Notice tone={types ? "info" : "error"}>
+            {types ? "No sessions are open for online booking right now." : "Session options could not be loaded."}{" "}
+            <Link className="underline" href="/contact">Contact the practice</Link> about an appointment.
+          </Notice>
         ) : (
           <form method="get" action="/book" className="grid gap-4">
             {types.map((t) => (
@@ -78,6 +80,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
             ))}
           </form>
         )}
+        <p className="mt-6 text-sm text-ink-muted">For a service that isn’t listed, <Link className="underline" href="/contact">contact the practice</Link>. Read about <Link className="underline" href="/fees">fees and medical aid</Link> or <Link className="underline" href="/privacy">website privacy</Link>.</p>
       </div>
     );
   }
@@ -169,7 +172,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
         <PageHeader title="Confirm your booking" />
         <Steps current={4} />
         {me.role === "guardian"
-          ? <Notice tone="info" title="Guardian account">Guardians will be able to book for the person they care for from the portal in a later step. For now, please contact the practice.</Notice>
+          ? <Notice tone="info" title="Guardian account"><Link className="underline" href="/contact">Contact the practice</Link> to arrange an appointment for the person you care for.</Notice>
           : <Notice tone="info" title="Staff account">Staff accounts cannot book appointments here. Use the calendar in the staff workspace.</Notice>}
         <LinkButton href={me.role === "guardian" ? "/portal" : "/app"} variant="secondary">Go to your workspace</LinkButton>
       </div>
