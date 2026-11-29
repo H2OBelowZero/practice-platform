@@ -6,13 +6,16 @@ import { EmergencyNotice } from "@/components/ui/emergency-notice";
 import { buttonClass } from "@/components/ui/button";
 import { CornerSweeps, Wordmark } from "@/components/shell/ornament";
 import { SITE } from "@/lib/site";
+import { TextileAccent, TextilePattern } from "@/components/site/parts";
 
 /** Shell for public pages (landing, booking): brand, two links, crisis notice in the footer. `narrow` suits single-column forms. */
 export async function PublicShell({ children, narrow }: { children: React.ReactNode; narrow?: boolean }) {
   const crisis = await getCrisisText();
   return (
     <div className="relative isolate flex min-h-screen flex-col">
-      <CornerSweeps />
+      {SITE.textileAccent
+        ? <TextilePattern className="absolute right-0 top-16 -z-10 h-64 w-38 sm:w-72" />
+        : <CornerSweeps />}
       <SkipLink />
       <header className="border-b border-line/70 bg-canvas">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-8">
@@ -23,7 +26,10 @@ export async function PublicShell({ children, narrow }: { children: React.ReactN
           </nav>
         </div>
       </header>
-      <main id="main" tabIndex={-1} className={cx("page-enter mx-auto w-full flex-1 px-4 py-10 sm:px-8 lg:py-14", narrow ? "max-w-xl" : "max-w-5xl")}>{children}</main>
+      <main id="main" tabIndex={-1} className={cx("page-enter mx-auto w-full flex-1 px-4 py-10 sm:px-8 lg:py-14", narrow ? "max-w-xl" : "max-w-5xl")}>
+        <TextileAccent className="mb-4" />
+        {children}
+      </main>
       <footer className="mx-auto w-full max-w-5xl px-4 pb-8 sm:px-8"><EmergencyNotice text={crisis} /></footer>
     </div>
   );

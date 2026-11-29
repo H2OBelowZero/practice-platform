@@ -106,11 +106,27 @@
   height: 0.875rem;
   align-items: center;
   gap: 0.625rem;
-  color: #8a6d4e;
+  color: var(--color-sage-700);
   opacity: 0.8;
 }
 
-.on-dark .textile-accent { color: #d0b694; }
+.on-dark .textile-accent { color: var(--color-gold-200); }
+
+.textile-pattern {
+  pointer-events: none;
+  color: var(--color-sage-700);
+  opacity: 0.18;
+  background-image:
+    linear-gradient(45deg, transparent 34%, currentColor 35% 37%, transparent 38% 62%, currentColor 63% 65%, transparent 66%),
+    linear-gradient(-45deg, transparent 34%, currentColor 35% 37%, transparent 38% 62%, currentColor 63% 65%, transparent 66%);
+  background-size: 2.625rem 2.625rem;
+  mask-image: radial-gradient(ellipse at 97% 30%, #000, transparent 73%);
+}
+
+.on-dark .textile-pattern {
+  color: var(--color-gold-400);
+  opacity: 0.34;
+}
 
 .textile-accent::before,
 .textile-accent::after {

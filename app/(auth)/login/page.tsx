@@ -1,5 +1,6 @@
 import { safeNext } from "@/lib/auth/redirect";
-import { Arcs } from "@/components/site/parts";
+import { Arcs, TextileAccent, TextilePattern } from "@/components/site/parts";
+import { SITE } from "@/lib/site";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { Notice } from "../ui";
 import { LoginForm } from "./login-form";
@@ -20,7 +21,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     // On wide screens the two panels break out of the narrow auth column; on phones they stack with the form first.
     <div className="grid overflow-hidden rounded-card border border-line bg-surface shadow-[var(--shadow-lift)] lg:-mx-48 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="on-dark relative order-2 overflow-hidden bg-sage-900 p-6 text-sage-100 sm:p-10 lg:order-1 lg:flex lg:flex-col lg:justify-center">
-        <Arcs className="absolute -bottom-10 -left-16 w-[28rem] max-w-none -scale-x-100 opacity-70" />
+        {SITE.textileAccent
+          ? <TextilePattern className="absolute inset-0" />
+          : <Arcs className="absolute -bottom-10 -left-16 w-[28rem] max-w-none -scale-x-100 opacity-70" />}
         <div className="relative">
           <p className="font-script text-4xl text-gold-200 sm:text-5xl">Welcome back.</p>
           <p className="mt-3 max-w-xs text-sage-300">Your client portal keeps everything in one calm, private place.</p>
@@ -35,6 +38,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </div>
       </div>
       <div className="order-1 p-6 sm:p-10 lg:order-2">
+        <TextileAccent className="mb-4" />
         <h1 className="mb-1">Sign in to your portal</h1>
         <p className="mb-6 text-ink-muted">Use the email address you registered with.</p>
         {reset === "1" && <Notice>Your password was changed. Sign in with your new password.</Notice>}

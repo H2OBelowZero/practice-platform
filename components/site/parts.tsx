@@ -37,10 +37,17 @@ export function TextileAccent({ className }: { className?: string }) {
   );
 }
 
+export function TextilePattern({ className }: { className?: string }) {
+  if (SITE.textileAccent !== "xhosa-inspired") return null;
+  return <span aria-hidden="true" className={cx("textile-pattern", className)} />;
+}
+
 export function PageIntro({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <header className="border-b border-line bg-sage-100">
+    <header className="relative isolate overflow-hidden border-b border-line bg-sage-100">
+      <TextilePattern className="absolute inset-y-0 right-0 -z-10 w-36 sm:w-64 lg:w-96" />
       <div className={cx(CONTAINER, "py-12 sm:py-17")}>
+        <TextileAccent className="mb-4" />
         <h1 className="max-w-3xl text-4xl leading-[1.12] sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-muted">{children}</p>
       </div>
@@ -70,6 +77,7 @@ export function CtaBand() {
     <section className="bg-sage-100">
       <div className={cx(CONTAINER, "flex flex-col gap-6 py-10 sm:py-13 lg:flex-row lg:items-center lg:justify-between")}>
         <div>
+          <TextileAccent className="mb-3" />
           <h2 className="text-2xl sm:text-3xl">Arrange an appointment</h2>
           <p className="mt-2 text-ink-muted">See available sessions or speak to the practice about what you need.</p>
         </div>
