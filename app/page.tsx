@@ -3,7 +3,7 @@ import { ADDRESS, LOCATION, MAP_URL, SITE, articlePath } from "@/lib/site";
 import { DEFAULT_DESCRIPTION, PRACTICE_TITLE, pageMeta, practiceSchema, websiteSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
-import { CONTAINER, Portrait, ServiceList } from "@/components/site/parts";
+import { CONTAINER, Portrait, ServiceList, TextileAccent } from "@/components/site/parts";
 import { LinkButton } from "@/components/ui/button";
 import { cx } from "@/lib/cx";
 
@@ -20,6 +20,7 @@ export default function Home() {
       <section className="overflow-hidden border-b border-line">
         <div className={cx(CONTAINER, "grid items-center gap-10 pt-12 pb-12 sm:pt-16 sm:pb-16", SITE.portrait && "md:grid-cols-[1.3fr_1fr]")}>
           <div>
+            <TextileAccent className="mb-4" />
             <p className="mb-5 font-medium text-sage-700">{SITE.role}{LOCATION && <span> · {LOCATION}</span>}</p>
             <h1 className="max-w-[12ch] text-[clamp(3rem,7vw,5.65rem)] leading-[1.02] tracking-[-0.055em]">{SITE.headline}</h1>
             <p className="mt-5 max-w-xl text-xl text-ink-muted">{SITE.introduction}</p>
@@ -33,11 +34,8 @@ export default function Home() {
           </div>
           {SITE.portrait && (
             <div className="mx-auto w-full max-w-[25rem] md:justify-self-end">
-              <div className="relative isolate">
-                <div aria-hidden="true" className="absolute -inset-2 -z-10 rounded-t-[48%] rounded-b-[2.5rem] border-2 border-gold-400" />
-                <Portrait priority />
-              </div>
-              <Link href="/about" className="mt-5 block text-center text-sm font-semibold underline">{SITE.practitioner}</Link>
+              <Portrait priority />
+              <Link href="/about" className="mt-2 block text-center text-sm font-semibold underline">{SITE.practitioner}</Link>
             </div>
           )}
         </div>

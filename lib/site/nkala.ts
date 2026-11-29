@@ -7,11 +7,12 @@ export const nkala = {
   headline: "Space to be heard.",
   introduction: "Psychological care for adults, adolescents and children from age five, in Richmond, Johannesburg, and online where appropriate.",
   biography: [
-    "Zusiphe Nkala, also known as Zusi, is a clinical psychologist who works with children, adolescents and adults. She offers sessions in English, isiZulu and isiXhosa.",
+    "Zusiphe Nkala is a clinical psychologist who works with children, adolescents and adults. She offers sessions in English, isiZulu and isiXhosa.",
     "Her areas of interest include complex trauma, anxiety, depression, identity and belonging, including LGBTQIA+ experiences. She also works with parents and caregivers and welcomes enquiries about therapy for couples and psychological assessments.",
     "At your first appointment, you can ask how therapy works, talk through what brings you to the practice and discuss what support might be a good fit.",
   ],
   portrait: { src: "/images/psychologist-portrait.webp", width: 1085, height: 1450 },
+  textileAccent: "xhosa-inspired",
   address: { street: "18 Menton Road", suburb: "Richmond", city: "Johannesburg", region: "Gauteng" },
   email: "zusiphenkala13@gmail.com",
   payment: "The practice sees self-paying and medical aid clients. Ask the practice how billing works for your appointment and check benefits, pre-authorisation and any co-payment with your scheme.",

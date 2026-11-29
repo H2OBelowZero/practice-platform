@@ -17,15 +17,23 @@ export function Arcs({ className }: { className?: string }) {
   );
 }
 
-export function Portrait({ priority, className }: { priority?: boolean; className?: string }) {
+export function Portrait({ priority }: { priority?: boolean }) {
   if (!SITE.portrait) return null;
   return (
-    <figure className={cx("relative isolate mx-auto w-full max-w-[25rem] overflow-hidden rounded-t-[48%] rounded-b-[2.25rem] bg-sage-200", className)}>
-      <div aria-hidden="true" className="absolute inset-[10%] rounded-[50%] border border-sage-500/60" />
+    <figure className="practice-portrait mx-auto w-full max-w-[25rem]">
       <Image {...SITE.portrait} alt={SITE.practitioner} priority={priority}
         sizes="(min-width: 640px) 400px, 82vw"
-        className="relative mx-auto aspect-[4/4.5] w-full object-cover object-top" />
+        className="aspect-[4/4.5] w-full object-cover object-top" />
     </figure>
+  );
+}
+
+export function TextileAccent({ className }: { className?: string }) {
+  if (SITE.textileAccent !== "xhosa-inspired") return null;
+  return (
+    <span aria-hidden="true" className={cx("textile-accent", className)}>
+      <span /><span /><span />
+    </span>
   );
 }
 

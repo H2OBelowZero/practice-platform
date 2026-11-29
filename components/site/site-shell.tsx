@@ -6,7 +6,7 @@ import { SkipLink } from "@/components/ui/skip-link";
 import { EmergencyNotice } from "@/components/ui/emergency-notice";
 import { Wordmark } from "@/components/shell/ornament";
 import { SiteHeader } from "./site-header";
-import { CONTAINER } from "./parts";
+import { CONTAINER, TextileAccent } from "./parts";
 
 const FOOT_LINK = "text-sage-300 underline-offset-4 hover:text-white";
 
@@ -21,6 +21,7 @@ export async function SiteShell({ children, narrow }: { children: React.ReactNod
       <footer className="on-dark bg-sage-950 text-sage-300">
         <div className={cx(CONTAINER, "grid gap-8 py-10 md:grid-cols-[1.2fr_1fr_1fr]")}>
           <div>
+            <TextileAccent className="mb-4" />
             <Wordmark name={SITE.practitioner} tagline={SITE.role} dark />
             {ADDRESS && <p className="mt-3 text-sm">{ADDRESS}</p>}
             {CONTACT.email && <a href={CONTACT.email} className={cx(FOOT_LINK, "mt-2 inline-block break-all text-sm")}>{SITE.email}</a>}

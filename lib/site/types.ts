@@ -61,6 +61,7 @@ export type SiteProfile = {
   biography: readonly string[];
   credentials?: readonly string[];
   portrait?: { src: string; width: number; height: number };
+  textileAccent?: "xhosa-inspired";
   address?: { street: string; suburb: string; city: string; region: string; postalCode?: string };
   phone?: string;
   whatsApp?: string;
