@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `${PRACTICE_TITLE} | ${SITE.practitioner}`, template: `%s | ${SITE.practitioner}` },
   description: DEFAULT_DESCRIPTION,
-  applicationName: SITE.practitioner,
-  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.practitioner, images: ["/opengraph-image"] },
+  applicationName: SITE.brand ?? SITE.practitioner,
+  openGraph: { type: "website", locale: "en_ZA", siteName: SITE.brand ?? SITE.practitioner, images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   robots: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE },
 };
@@ -23,7 +23,7 @@ const palette = Object.fromEntries(Object.entries(SITE.palette).map(([token, col
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA" style={palette}>
+    <html lang="en-ZA" style={palette} data-brand={SITE.brand ? "sinawe" : undefined}>
       <body>{children}</body>
     </html>
   );

@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactElement, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cx } from "@/lib/cx";
 import { Icon } from "./icon";
 
@@ -30,14 +30,24 @@ export function Field({ id, label, hint, error, required, children }: FieldProps
 
 const CONTROL =
   "block min-h-11 w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2 text-base text-ink placeholder:text-ink-muted " +
-  "transition-[border-color,box-shadow] duration-200 hover:border-sage-700 focus:border-sage-700 focus:shadow-[0_0_0_4px_rgb(36_81_63/0.1)] " +
+  "transition-[border-color,box-shadow] duration-200 hover:border-sage-700 focus:border-sage-700 focus:shadow-[0_0_0_4px_var(--color-sage-200)] " +
   "aria-[invalid=true]:border-danger aria-[invalid=true]:border-2 disabled:bg-sunk disabled:text-ink-muted";
 
 type Common = { id: string; label: string; hint?: string; error?: string };
 
-export function Input({ id, label, hint, error, className, required, ...rest }: Common & Omit<InputHTMLAttributes<HTMLInputElement>, "id">) {
+export function Input({ id, label, hint, error, className, required, leading, trailing, ...rest }: Common & Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & { leading?: ReactElement; trailing?: ReactElement | false }) {
   return <Field id={id} label={label} hint={hint} error={error} required={required}>
-    {(aria) => <input name={id} required={required} className={cx(CONTROL, className)} {...aria} {...rest} />}
+    {(aria) => {
+      const control = <input name={id} required={required} className={cx(CONTROL, leading && "pl-10", trailing && "pr-12", className)} {...aria} {...rest} />;
+      if (!leading && !trailing) return control;
+      return (
+        <div className="relative">
+          {leading && <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sage-700">{leading}</span>}
+          {control}
+          {trailing && <span className="absolute inset-y-0 right-0 flex items-center">{trailing}</span>}
+        </div>
+      );
+    }}
   </Field>;
 }
 

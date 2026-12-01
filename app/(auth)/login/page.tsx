@@ -2,6 +2,7 @@ import { safeNext } from "@/lib/auth/redirect";
 import { Arcs, TextileAccent, TextilePattern } from "@/components/site/parts";
 import { SITE } from "@/lib/site";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { BrandWave } from "@/components/shell/ornament";
 import { Notice } from "../ui";
 import { LoginForm } from "./login-form";
 
@@ -21,11 +22,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     // On wide screens the two panels break out of the narrow auth column; on phones they stack with the form first.
     <div className="grid overflow-hidden rounded-card border border-line bg-surface shadow-[var(--shadow-lift)] lg:-mx-48 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="on-dark relative order-2 overflow-hidden bg-sage-900 p-6 text-sage-100 sm:p-10 lg:order-1 lg:flex lg:flex-col lg:justify-center">
-        {SITE.textileAccent
+        {SITE.brand
+          ? <BrandWave className="inset-x-0 bottom-0 h-24 opacity-50" />
+          : SITE.textileAccent
           ? <TextilePattern className="absolute inset-0" />
           : <Arcs className="absolute -bottom-10 -left-16 w-[28rem] max-w-none -scale-x-100 opacity-70" />}
         <div className="relative">
-          <p className="font-script text-4xl text-gold-200 sm:text-5xl">Welcome back.</p>
+          <p className="font-display text-3xl font-semibold tracking-tight text-gold-200 sm:text-4xl">Welcome back.</p>
           <p className="mt-3 max-w-xs text-sage-300">Your client portal keeps everything in one calm, private place.</p>
           <ul className="mt-8 flex flex-col gap-4">
             {INSIDE.map((i) => (

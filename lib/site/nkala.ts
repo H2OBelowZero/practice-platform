@@ -2,6 +2,7 @@ import { lavender } from "./palettes";
 import type { SiteProfile } from "./types";
 
 export const nkala = {
+  brand: "Sinawe Psychology",
   practitioner: "Zusiphe Nkala",
   role: "Clinical psychologist",
   headline: "Space to be heard.",

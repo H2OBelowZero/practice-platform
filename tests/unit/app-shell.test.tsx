@@ -6,6 +6,7 @@ vi.hoisted(() => {
   vi.stubEnv("PRACTICE_SITE_NOINDEX", "false");
 });
 vi.mock("@/lib/practice", () => ({ getCrisisText: async () => "crisis text" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/missing" }));
 vi.mock("@/app/globals.css", () => ({})); // global-error.tsx imports the stylesheet; Vite would run PostCSS on it
 
 import ErrorPage from "@/app/error";
@@ -30,7 +31,7 @@ describe("error pages never leak details", () => {
   });
   it("not-found is friendly and links home and to login", async () => {
     const { default: NotFound } = await import("@/app/not-found");
-    const shell = NotFound(); // <PublicShell>: an async server component, so render it by calling it
+    const shell = NotFound(); // SiteShell is an async server component.
     const html = renderToStaticMarkup(await shell.type(shell.props));
     expect(html).toContain("Page not found");
     expect(html).toContain('href="/"');
@@ -44,9 +45,9 @@ describe("robots and manifest", () => {
     expect(r[0].allow).toEqual(["/", "/book"]);
     for (const p of ["/app", "/portal", "/api", "/auth", "/login", "/mfa", "/recover"]) expect(r[0].disallow).toContain(p);
   });
-  it("manifest is standalone with token colours and an svg icon", () => {
+  it("manifest uses the active brand and palette", () => {
     const m = manifest();
-    expect(m).toMatchObject({ name: "Zusiphe Nkala", display: "standalone", background_color: "#f5f4ef", theme_color: "#342641" });
+    expect(m).toMatchObject({ name: "Sinawe Psychology", display: "standalone", background_color: "#f8f4f7", theme_color: "#392747" });
     expect(m.icons?.[0].src).toBe("/icon");
   });
 });

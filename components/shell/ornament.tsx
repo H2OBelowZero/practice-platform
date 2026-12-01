@@ -17,6 +17,32 @@ export function Sprig({ className }: { className?: string }) {
   );
 }
 
+export function SinaweMark({ dark = false }: { dark?: boolean }) {
+  return (
+    <span className={cx("sinawe-mark", dark && "sinawe-mark-light")} role="img" aria-label="Sinawe Psychology">
+      <span className="sinawe-mark-symbol" aria-hidden="true">S<Sprig /></span>
+      <span aria-hidden="true" className="sinawe-mark-type">
+        <b>inawe</b>
+        <span>Psychology</span>
+        <i>With you</i>
+      </span>
+    </span>
+  );
+}
+
+export function BrandWave({ className }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={cx("brand-wave", className)}>
+      <svg viewBox="0 0 500 150" preserveAspectRatio="none" focusable="false">
+        <path d="M0 150C155 158 285 9 500 38V150Z" fill="var(--color-gold-400)" />
+        <path d="M0 150C154 161 308 29 500 58V150Z" fill="var(--color-surface)" />
+        <path d="M0 150C164 158 326 37 500 62V150Z" fill="var(--color-sage-900)" />
+      </svg>
+      <span className="textile-pattern" />
+    </div>
+  );
+}
+
 /** Name in spaced capitals with a gold script line under it. */
 export function Wordmark({ name, tagline, dark, className }: { name: string; tagline?: string; dark?: boolean; className?: string }) {
   return (
@@ -38,22 +64,5 @@ export function SidebarArcs({ className }: { className?: string }) {
       <path d="M-10 224C70 210 140 170 186 118S250 50 272 40" pathLength="1" fill="none" stroke="var(--color-gold-400)" strokeWidth="0.8" strokeOpacity="0.55" />
       <path className="fill" d="M-10 230C70 214 150 172 196 124S256 64 276 58V240H-10z" fill="var(--color-sage-950)" fillOpacity="0.55" />
     </svg>
-  );
-}
-
-/** Corner sweeps for the public pages: a forest curve top-left, gold linework bottom-right. Fixed behind the content. */
-export function CornerSweeps() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden no-print">
-      <svg viewBox="0 0 400 300" className="draw absolute -left-24 -top-24 w-[34rem] max-w-[90vw] sm:-left-16 sm:-top-16">
-        <path className="fill" d="M0 0H400C330 40 250 60 170 120S40 260 0 300z" fill="var(--color-sage-900)" fillOpacity="0.95" />
-        <path d="M0 312C46 250 96 170 176 126S338 52 414 12" pathLength="1" fill="none" stroke="var(--color-gold-400)" strokeWidth="1.4" />
-      </svg>
-      <svg viewBox="0 0 400 300" className="draw absolute -bottom-20 -right-20 w-[36rem] max-w-[95vw]">
-        <path d="M410 30C340 90 300 170 220 220S70 290 -10 300" pathLength="1" fill="none" stroke="var(--color-gold-400)" strokeWidth="1.2" />
-        <path d="M414 70C350 130 310 200 236 246S90 306 20 312" pathLength="1" fill="none" stroke="var(--color-gold-400)" strokeWidth="0.8" strokeOpacity="0.6" />
-        <path className="fill" d="M400 110C350 170 320 230 250 270S150 300 120 310H400z" fill="var(--color-sage-900)" fillOpacity="0.9" />
-      </svg>
-    </div>
   );
 }

@@ -54,6 +54,7 @@ export type Palette = {
 };
 
 export type SiteProfile = {
+  brand?: "Sinawe Psychology";
   practitioner: string;
   role: string;
   headline: string;

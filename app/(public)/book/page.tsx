@@ -26,11 +26,11 @@ const STEPS = ["Session", "Date and time", "Your account", "Confirm"];
 
 function Steps({ current }: { current: number }) {
   return (
-    <ol aria-label="Booking steps" className="mb-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <ol aria-label="Booking steps" className="booking-steps mb-8 grid grid-cols-4 gap-x-1 text-center text-xs sm:text-sm">
       {STEPS.map((s, i) => (
         <li key={s} aria-current={i + 1 === current ? "step" : undefined}
-            className={cx("flex items-center gap-2", i + 1 === current ? "font-semibold text-ink" : "text-ink-muted")}>
-          <span className={cx("flex h-6 w-6 items-center justify-center rounded-full text-xs", i + 1 === current ? "bg-sage-700 text-white" : "bg-sunk text-ink-muted")}>{i + 1}</span>
+            className={cx("relative grid justify-items-center gap-2", i + 1 === current ? "font-semibold text-ink" : "text-ink-muted")}>
+          <span className={cx("relative z-10 grid size-9 place-items-center rounded-full border border-line font-semibold", i + 1 === current ? "bg-sage-700 text-white" : "bg-surface text-sage-700")}>{i + 1}</span>
           <span>{s}<span className="sr-only">{i + 1 < current ? " (done)" : i + 1 === current ? " (current step)" : ""}</span></span>
         </li>
       ))}

@@ -6,9 +6,9 @@ export type NoticeTone = "info" | "success" | "warning" | "error";
 
 const TONE: Record<NoticeTone, { box: string; icon: IconName; word: string }> = {
   info: { box: "border-blue-500/40 bg-blue-100 text-blue-800", icon: "info", word: "Note" },
-  success: { box: "border-sage-500/40 bg-sage-100 text-sage-900", icon: "check", word: "Done" },
+  success: { box: "border-success/35 bg-success-tint text-success", icon: "success", word: "Done" },
   warning: { box: "border-warn-ink/30 bg-warn-tint text-warn-ink", icon: "alert", word: "Please note" },
-  error: { box: "border-danger/40 bg-danger-tint text-danger-strong", icon: "alert", word: "Error" },
+  error: { box: "border-danger/40 bg-danger-tint text-danger-strong", icon: "error", word: "Error" },
 };
 
 type Props = { tone?: NoticeTone; title?: string; children: ReactNode; className?: string; id?: string; focusable?: boolean; testId?: string };

@@ -5,6 +5,8 @@ import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
 import { CONTAINER, Portrait, ServiceList, TextileAccent } from "@/components/site/parts";
 import { LinkButton } from "@/components/ui/button";
+import { BrandWave } from "@/components/shell/ornament";
+import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 
 export const metadata = pageMeta("/", PRACTICE_TITLE, DEFAULT_DESCRIPTION);
@@ -17,16 +19,19 @@ export default function Home() {
   return (
     <SiteShell>
       <JsonLd data={[practiceSchema(), websiteSchema()]} />
-      <section className="overflow-hidden border-b border-line">
+      <section className={cx("overflow-hidden border-b border-line", SITE.brand && "sinawe-hero")}>
+        {SITE.brand && <BrandWave className="hero-wave" />}
         <div className={cx(CONTAINER, "grid items-center gap-10 pt-12 pb-12 sm:pt-16 sm:pb-16", SITE.portrait && "md:grid-cols-[1.3fr_1fr]")}>
           <div>
             <TextileAccent className="mb-4" />
             <p className="mb-5 font-medium text-sage-700">{SITE.role}{LOCATION && <span> · {LOCATION}</span>}</p>
-            <h1 className="max-w-[12ch] text-[clamp(3rem,7vw,5.65rem)] leading-[1.02] tracking-[-0.055em]">{SITE.headline}</h1>
+            <h1 className="max-w-[15ch] text-[clamp(2.65rem,6.8vw,5.2rem)] leading-[1.04] tracking-[-0.055em]">
+              {SITE.brand ? <>A space for the conversations <span className="text-sage-700">that matter.</span></> : SITE.headline}
+            </h1>
             <p className="mt-5 max-w-xl text-xl text-ink-muted">{SITE.introduction}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <LinkButton href="/book">Book an appointment</LinkButton>
-              <LinkButton href="/contact" variant="secondary">Contact the practice</LinkButton>
+              <LinkButton href="/book" className="rounded-full!"><Icon name="calendar" />Book an appointment<Icon name="chevron" /></LinkButton>
+              <LinkButton href="/contact" variant="secondary" className="rounded-full!"><Icon name="phone" />Contact the practice<Icon name="chevron" /></LinkButton>
             </div>
             <p className="mt-6 text-sm leading-relaxed">
               <Link href="/languages" className="font-medium underline">{SITE.languageNames.join(" · ")}</Link>
@@ -35,7 +40,7 @@ export default function Home() {
           {SITE.portrait && (
             <div className="mx-auto w-full max-w-[25rem] md:justify-self-end">
               <Portrait priority />
-              <Link href="/about" className="mt-2 block text-center text-sm font-semibold underline">{SITE.practitioner}</Link>
+              <Link href="/about" className={cx("mt-2 block text-center text-sm font-semibold underline", SITE.brand && "portrait-caption")}>{SITE.practitioner}</Link>
             </div>
           )}
         </div>

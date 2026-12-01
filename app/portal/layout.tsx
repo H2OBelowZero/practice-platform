@@ -2,11 +2,12 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth/session";
 import { getCrisisText, getPractice } from "@/lib/practice";
 import { portalNav } from "@/lib/nav";
+import { SITE } from "@/lib/site";
 import { SkipLink } from "@/components/ui/skip-link";
 import { EmergencyNotice } from "@/components/ui/emergency-notice";
 import { NavLinks } from "@/components/shell/nav-links";
 import { SignOutButton } from "@/components/shell/sign-out";
-import { Wordmark } from "@/components/shell/ornament";
+import { SinaweMark, Wordmark } from "@/components/shell/ornament";
 
 // Settings sits beside Sign out in the header (the four main links stay the only items of the main navigation).
 const SettingsLink = () => (
@@ -24,9 +25,9 @@ export default async function PortalLayout({ children }: { children: React.React
   return (
     <div className="flex min-h-screen flex-col">
       <SkipLink />
-      <header className="no-print sticky top-0 z-30 border-b border-line/70 bg-canvas/85 backdrop-blur-sm">
+      <header className="site-workspace-header no-print sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
-          <Link href="/portal" className="min-w-0 no-underline"><Wordmark name={practice?.name ?? "Practice"} tagline="Your care, your space" className="text-[0.95rem]" /></Link>
+          <Link href="/portal" aria-label={SITE.brand ? "Sinawe Psychology client portal" : undefined} className="min-w-0 no-underline">{SITE.brand ? <SinaweMark /> : <Wordmark name={practice?.name ?? "Practice"} tagline="Your care, your space" className="text-[0.95rem]" />}</Link>
           <div className="hidden items-center gap-2 lg:flex">
             <NavLinks items={items} variant="top" label="Main" />
             <SettingsLink />

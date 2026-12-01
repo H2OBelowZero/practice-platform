@@ -3,8 +3,8 @@ import { SITE } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: SITE.practitioner,
-    short_name: SITE.practitioner,
+    name: SITE.brand ?? SITE.practitioner,
+    short_name: SITE.brand ? "Sinawe" : SITE.practitioner,
     description: SITE.introduction,
     start_url: "/",
     display: "standalone",

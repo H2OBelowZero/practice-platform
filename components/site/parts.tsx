@@ -5,6 +5,8 @@ import { cx } from "@/lib/cx";
 import { SITE, servicePath } from "@/lib/site";
 import type { Service } from "@/lib/site/types";
 import { LinkButton } from "@/components/ui/button";
+import { BrandWave } from "@/components/shell/ornament";
+import { Icon, type IconName } from "@/components/ui/icon";
 
 export const CONTAINER = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
@@ -44,9 +46,9 @@ export function TextilePattern({ className }: { className?: string }) {
 
 export function PageIntro({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <header className="relative isolate overflow-hidden border-b border-line bg-sage-100">
-      <TextilePattern className="absolute inset-y-0 right-0 -z-10 w-36 sm:w-64 lg:w-96" />
-      <div className={cx(CONTAINER, "py-12 sm:py-17")}>
+    <header className="site-intro relative isolate overflow-hidden border-b border-line bg-sage-100">
+      {SITE.brand && <BrandWave className="site-intro-wave" />}
+      <div className={cx(CONTAINER, "relative py-12 sm:py-17")}>
         <TextileAccent className="mb-4" />
         <h1 className="max-w-3xl text-4xl leading-[1.12] sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-muted">{children}</p>
@@ -55,16 +57,27 @@ export function PageIntro({ title, children }: { title: string; children: ReactN
   );
 }
 
+const SERVICE_ICONS: Partial<Record<string, IconName>> = {
+  "adult-therapy": "lotus",
+  "child-and-play-therapy": "sprout",
+  "adolescent-therapy": "sprout",
+  "couples-therapy": "users",
+  "parental-guidance": "users",
+  "dbt-groups": "users",
+  "psychological-assessments": "balance",
+};
+
 export function ServiceList({ services }: { services: readonly Service[] }) {
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className={SITE.brand ? "service-grid grid gap-3 sm:grid-cols-2" : "divide-y divide-line border-y border-line"}>
       {services.map((service) => (
         <li key={service.slug} id={service.legacyIds?.[0]} className="scroll-mt-24">
           {service.legacyIds?.slice(1).map((id) => <span key={id} id={id} className="block scroll-mt-24" />)}
-          <Link href={servicePath(service.slug)} className="group grid items-baseline gap-2 py-5 no-underline sm:grid-cols-[minmax(11rem,0.9fr)_1.45fr_auto] sm:gap-6 sm:py-6">
+          <Link href={servicePath(service.slug)} className={cx("group no-underline", SITE.brand ? "service-card lift grid h-full grid-cols-[auto_1fr_auto] items-start gap-x-3 gap-y-1 rounded-card border border-line bg-surface p-4" : "grid items-baseline gap-2 py-5 sm:grid-cols-[minmax(11rem,0.9fr)_1.45fr_auto] sm:gap-6 sm:py-6")}>
+            {SITE.brand && <span className="service-icon row-span-2"><Icon name={SERVICE_ICONS[service.slug] ?? "lotus"} /></span>}
             <span className="font-display text-lg font-semibold text-sage-700 group-hover:underline">{service.title}</span>
-            <span className="text-base text-ink-muted">{service.summary}</span>
-            <span aria-hidden="true" className="hidden text-xl text-sage-700 sm:block">→</span>
+            <span className={cx("text-base text-ink-muted", SITE.brand && "col-start-2 row-start-2")}>{service.summary}</span>
+            <Icon name="chevron" className={cx("text-sage-700", SITE.brand ? "col-start-3 row-start-1 mt-1.5" : "hidden sm:block")} />
           </Link>
         </li>
       ))}
@@ -74,12 +87,13 @@ export function ServiceList({ services }: { services: readonly Service[] }) {
 
 export function CtaBand() {
   return (
-    <section className="bg-sage-100">
-      <div className={cx(CONTAINER, "flex flex-col gap-6 py-10 sm:py-13 lg:flex-row lg:items-center lg:justify-between")}>
+    <section className={cx("relative isolate overflow-hidden bg-sage-100", SITE.brand && "site-cta on-dark")}>
+      {SITE.brand && <BrandWave className="site-cta-wave" />}
+      <div className={cx(CONTAINER, "relative flex flex-col gap-6 py-10 sm:py-13 lg:flex-row lg:items-center lg:justify-between")}>
         <div>
           <TextileAccent className="mb-3" />
-          <h2 className="text-2xl sm:text-3xl">Arrange an appointment</h2>
-          <p className="mt-2 text-ink-muted">See available sessions or speak to the practice about what you need.</p>
+          <h2 className={cx("text-2xl sm:text-3xl", SITE.brand && "text-white")}>Arrange an appointment</h2>
+          <p className={cx("mt-2", SITE.brand ? "text-sage-300" : "text-ink-muted")}>See available sessions or speak to the practice about what you need.</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
           <LinkButton href="/book">Book an appointment</LinkButton>

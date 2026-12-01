@@ -3,6 +3,16 @@ import { cx } from "@/lib/cx";
 // Tiny inline icon set (16x16, 2px stroke). Decorative by default (aria-hidden): the text next to an icon always carries the meaning.
 const PATHS = {
   check: "M3 8.5l3.2 3.2L13 4.8",
+  success: "M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM5.4 8l1.7 1.7 3.5-3.5",
+  error: "M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM8 5v3.5M8 11v.1",
+  chevron: "m6 3 5 5-5 5",
+  lotus: "M8 13C4 13 2 10.2 2 6.3c2.5.3 4.4 1.6 6 4.3 1.6-2.7 3.5-4 6-4.3 0 3.9-2 6.7-6 6.7zM5.4 7.8C5.8 5.6 6.7 4 8 2.5c1.3 1.5 2.2 3.1 2.6 5.3",
+  sprout: "M8 14V8.5M8 10C4 10 2 8 2 4c3.8 0 6 2 6 5.4M8 8.5C8 4.8 10.2 3 14 3c0 3.8-2 5.7-6 5.7",
+  balance: "M8 2v12M5 14h6M2 4h12M3.5 4l-2 6h4zM12.5 4l-2 6h4z",
+  mail: "M2 4h12v8H2zM2.5 4.5 8 9l5.5-4.5",
+  lock: "M3.5 7h9v7h-9zM5.5 7V4.5a2.5 2.5 0 0 1 5 0V7",
+  eye: "M1.5 8c1.8-2.6 4-4 6.5-4s4.7 1.4 6.5 4c-1.8 2.6-4 4-6.5 4s-4.7-1.4-6.5-4zM8 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  eyeOff: "m2 2 12 12M6 4.3A7 7 0 0 1 8 4c2.5 0 4.7 1.4 6.5 4-.5.7-1 1.3-1.6 1.9M10 11.7a7 7 0 0 1-2 .3c-2.5 0-4.7-1.4-6.5-4 .5-.7 1-1.3 1.6-1.9",
   clock: "M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM8 4.8V8l2.3 1.5",
   x: "M4 4l8 8M12 4l-8 8",
   alert: "M8 2.5l6 10.5H2zM8 6.8v3M8 11.6v.1",

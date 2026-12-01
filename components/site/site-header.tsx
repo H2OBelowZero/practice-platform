@@ -5,13 +5,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cx } from "@/lib/cx";
 import { buttonClass } from "@/components/ui/button";
+import { BrandWave, SinaweMark } from "@/components/shell/ornament";
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
-export function SiteHeader({ name, role, nav }: {
+export function SiteHeader({ name, role, nav, branded }: {
   name: string;
   role: string;
   nav: readonly { href: string; label: string }[];
+  branded: boolean;
 }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -35,11 +37,15 @@ export function SiteHeader({ name, role, nav }: {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex min-h-18 max-w-6xl items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8">
-        <Link href="/" className="min-w-0 no-underline">
+    <header className={cx("sticky top-0 z-40", branded ? "site-header" : "border-b border-line/70 bg-canvas/90 backdrop-blur-md")}>
+      <div className={cx("mx-auto max-w-6xl", branded && "site-header-frame")}>
+      {branded && <BrandWave className="site-header-wave" />}
+      <div className="relative flex min-h-18 items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8">
+        <Link href="/" aria-label={branded ? "Sinawe Psychology home" : undefined} className="min-w-0 no-underline">
+          {branded ? <SinaweMark /> : <>
           <span className="block font-display text-sm leading-tight font-semibold text-ink sm:text-lg">{name}</span>
           <span className="mt-1 block text-xs leading-tight text-sage-700">{role}</span>
+          </>}
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">{nav.map((n) => link(n.href, n.label))}</nav>
         <div className="flex items-center gap-2">
@@ -56,12 +62,13 @@ export function SiteHeader({ name, role, nav }: {
           </span>
         </div>
       </div>
-        <nav id="site-menu" hidden={!open} aria-label="Menu" className="border-t border-line/70 bg-canvas px-4 pb-4 pt-2 sm:px-8 lg:hidden">
+        <nav id="site-menu" hidden={!open} aria-label="Menu" className="relative border-t border-line/70 px-4 pb-4 pt-2 sm:px-8 lg:hidden">
           <div className="mx-auto flex max-w-6xl flex-col">
             {nav.map((n) => link(n.href, n.label, true))}
             <div className="mt-3 sm:hidden"><Link href="/login" className={buttonClass("secondary", "w-full")}>Client portal</Link></div>
           </div>
         </nav>
+      </div>
     </header>
   );
 }

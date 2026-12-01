@@ -32,6 +32,8 @@
   --color-danger: #9b2c2c;
   --color-danger-strong: #8f2626;
   --color-danger-tint: #fbeceb;
+  --color-success: #28582b;
+  --color-success-tint: #e7f0e3;
   --color-warn-ink: #7a4f00;
   --color-warn-tint: #f8ecd0;
   --color-grey-ink: #4a4f55;
@@ -54,6 +56,13 @@
   color-scheme: light;
   --focus: var(--color-blue-700);
   --focus-on-dark: var(--color-gold-200);
+}
+
+[data-brand="sinawe"] {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --shadow-card: 0 5px 18px -10px rgb(57 39 71 / 28%);
+  --shadow-lift: 0 12px 32px -14px rgb(57 39 71 / 36%);
 }
 
 /* Base element styles live in the base layer so Tailwind utilities (text-white on a link, etc.) can override them. */
@@ -244,4 +253,157 @@
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
     .thread::after { animation: grow linear both; animation-timeline: view(); animation-range: entry 25% cover 65%; }
   }
+}
+
+/* Sinawe identity */
+[data-brand="sinawe"] .site-shell {
+  background:
+    radial-gradient(ellipse 45rem 28rem at 92% 1%, var(--color-sage-200), transparent),
+    radial-gradient(ellipse 45rem 30rem at 0% 32rem, var(--color-gold-100), transparent),
+    var(--color-canvas);
+}
+
+.sinawe-mark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-sage-950);
+  white-space: nowrap;
+}
+
+.sinawe-mark-symbol {
+  position: relative;
+  font: italic 700 3.35rem / 0.78 Georgia, serif;
+  letter-spacing: -0.15em;
+  padding-inline-end: 0.1em;
+  text-shadow: -0.055em -0.035em var(--mark-accent, var(--color-gold-500));
+}
+
+.sinawe-mark-symbol svg {
+  position: absolute;
+  bottom: 0.08em;
+  left: 0.35em;
+  font-size: 0.24em;
+  color: var(--mark-accent, var(--color-gold-500));
+  transform: rotate(-14deg);
+}
+
+.sinawe-mark-type { display: grid; line-height: 0.9; }
+.sinawe-mark-type b { font-size: 1.55rem; letter-spacing: -0.075em; }
+.sinawe-mark-type span { color: var(--mark-accent, var(--color-sage-700)); font-size: 0.78rem; font-weight: 650; }
+.sinawe-mark-type i { margin-top: 0.12em; text-align: center; font: italic 0.77rem / 1 var(--font-script); }
+.sinawe-mark-light { --mark-accent: var(--color-gold-200); color: white; }
+
+.brand-wave { position: absolute; overflow: hidden; pointer-events: none; }
+.brand-wave > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brand-wave .textile-pattern {
+  position: absolute;
+  inset: 52% 0 0 44%;
+  transform: skewY(-12deg);
+  transform-origin: right center;
+  opacity: 0.66;
+  color: var(--color-gold-400);
+  background-color: var(--color-sage-900);
+  background-image:
+    linear-gradient(45deg, transparent 20%, currentColor 21% 25%, transparent 26% 45%, currentColor 46% 52%, transparent 53% 72%, currentColor 73% 77%, transparent 78%),
+    linear-gradient(-45deg, transparent 20%, currentColor 21% 25%, transparent 26% 45%, currentColor 46% 52%, transparent 53% 72%, currentColor 73% 77%, transparent 78%);
+  background-size: 1.85rem 1.85rem;
+  mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+
+.site-header { padding: 0.65rem 0.75rem 0; }
+.site-header-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 1.075rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lift);
+}
+.site-header-wave { display: none; }
+@media (min-width: 1200px) {
+  .site-header-frame > div { padding-right: 10rem; }
+  .site-header-wave { display: block; inset: 0 0 0 auto; width: 10rem; transform: scaleY(-1); }
+}
+
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(1rem, 4vw, 3.2rem);
+  background: linear-gradient(115deg, var(--color-sage-900), var(--color-sage-950));
+}
+.site-footer-wave {
+  inset: 0 0 auto auto;
+  width: min(60%, 40rem);
+  height: 4.75rem;
+  transform: scale(-1);
+  opacity: 0.45;
+  z-index: -1;
+}
+
+[data-brand="sinawe"] .site-intro {
+  margin: 0.95rem auto 0;
+  width: calc(100% - 1.5rem);
+  max-width: 72rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(112deg, var(--color-surface) 24%, var(--color-sage-100));
+  box-shadow: var(--shadow-card);
+}
+.site-intro-wave { inset: auto 0 0 auto; width: 40%; height: 4.25rem; opacity: 0.65; }
+.site-cta { background: linear-gradient(115deg, var(--color-sage-900), var(--color-sage-950)); }
+.site-cta-wave { inset: auto 0 0 auto; width: min(48%, 28rem); height: 5.5rem; z-index: -1; opacity: 0.56; }
+
+.sinawe-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 0.95rem;
+  border-block: 1px solid var(--color-line);
+  background: radial-gradient(ellipse at 81% 23%, var(--color-sage-200), transparent 57%), var(--color-surface);
+}
+.sinawe-hero .hero-wave { inset: auto 0 0 auto; width: 63%; height: clamp(3rem, 12vw, 8.5rem); z-index: -1; }
+.sinawe-hero .practice-portrait { background: radial-gradient(ellipse 52% 52% at 50% 52%, var(--color-gold-200) 20%, transparent); }
+.sinawe-hero .portrait-caption {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 99rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.service-card { box-shadow: var(--shadow-card); }
+.service-icon {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  place-items: center;
+  border: 1px solid var(--color-gold-200);
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--color-gold-100), var(--color-sage-200));
+  color: var(--color-sage-900);
+  font-size: 1.23rem;
+}
+.site-workspace-header { box-shadow: var(--shadow-card); }
+.site-workspace-sidebar { background: linear-gradient(160deg, var(--color-sage-900), var(--color-sage-950)); }
+.booking-steps > li:not(:last-child)::after {
+  position: absolute;
+  content: "";
+  top: calc(1.125rem - 1px);
+  left: 50%;
+  width: calc(100% + 0.25rem);
+  height: 2px;
+  background: var(--color-gold-500);
+}
+
+@media (max-width: 639px) {
+  .site-intro-wave { height: 2.5rem; }
+  .sinawe-hero .hero-wave { width: 85%; }
+}
+
+@media (max-width: 359px) {
+  .sinawe-mark-symbol { font-size: 2.7rem; }
+  .sinawe-mark-type b { font-size: 1.3rem; }
+  .sinawe-mark-type span { font-size: 0.66rem; }
 }
