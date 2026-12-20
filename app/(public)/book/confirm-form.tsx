@@ -14,11 +14,17 @@ export function ConfirmForm({ typeId, startIso }: { typeId: string; startIso: st
   return (
     <form action={action}>
       <FormError message={state?.error} state={state} />
-      <div className="mb-6 flex items-start gap-3">
-        <input id="acceptedTerms" name="acceptedTerms" type="checkbox" required className="mt-1 h-6 w-6 shrink-0 accent-sage-700" />
-        <label htmlFor="acceptedTerms" className="font-medium">I accept the booking and cancellation terms</label>
-      </div>
+      <TermsCheckbox />
       <SubmitButton pendingLabel="Booking…">Confirm booking</SubmitButton>
     </form>
+  );
+}
+
+export function TermsCheckbox() {
+  return (
+    <div className="mb-6 flex items-start gap-3">
+      <input id="acceptedTerms" name="acceptedTerms" type="checkbox" required className="mt-1 h-6 w-6 shrink-0 accent-sage-700" />
+      <label htmlFor="acceptedTerms" className="font-medium">I accept the booking and cancellation terms</label>
+    </div>
   );
 }

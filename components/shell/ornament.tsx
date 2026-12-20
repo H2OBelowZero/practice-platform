@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cx } from "@/lib/cx";
 
 // Brand marks, all decorative (aria-hidden). Paths that draw themselves carry pathLength="1" for the .draw animation in globals.css.
@@ -19,14 +20,8 @@ export function Sprig({ className }: { className?: string }) {
 
 export function SinaweMark({ dark = false }: { dark?: boolean }) {
   return (
-    <span className={cx("sinawe-mark", dark && "sinawe-mark-light")} role="img" aria-label="Sinawe Psychology">
-      <span className="sinawe-mark-symbol" aria-hidden="true">S<Sprig /></span>
-      <span aria-hidden="true" className="sinawe-mark-type">
-        <b>inawe</b>
-        <span>Psychology</span>
-        <i>With you</i>
-      </span>
-    </span>
+    <Image src="/images/sinawe-logo.png" width={418} height={206} unoptimized
+           className={cx("sinawe-mark", dark && "sinawe-mark-light")} alt="Sinawe Psychology" />
   );
 }
 
@@ -34,11 +29,14 @@ export function BrandWave({ className }: { className?: string }) {
   return (
     <div aria-hidden="true" className={cx("brand-wave", className)}>
       <svg viewBox="0 0 500 150" preserveAspectRatio="none" focusable="false">
-        <path d="M0 150C155 158 285 9 500 38V150Z" fill="var(--color-gold-400)" />
-        <path d="M0 150C154 161 308 29 500 58V150Z" fill="var(--color-surface)" />
-        <path d="M0 150C164 158 326 37 500 62V150Z" fill="var(--color-sage-900)" />
+        <path d="M-8 153 C195 151 276 0 510 32 L510 158 H-8Z" fill="var(--color-gold-400)" opacity=".52" />
+        <path d="M-8 153 C183 156 304 12 510 58 L510 158 H-8Z" fill="var(--color-sage-900)" />
+        <g fill="none" stroke="var(--color-surface)" opacity=".65">
+          <path d="M-8 153 C180 156 297 4 510 49" />
+          <path d="M-8 153 C185 156 309 20 510 68" opacity=".5" />
+          <path d="M-8 153 C190 156 316 28 510 78" opacity=".3" />
+        </g>
       </svg>
-      <span className="textile-pattern" />
     </div>
   );
 }

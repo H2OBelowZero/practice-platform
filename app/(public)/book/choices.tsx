@@ -13,13 +13,13 @@ export function Choice({ name, value, className, children }: {
                  data-selected={selected === value || undefined}>{children}</button>;
 }
 
-export function BookingChoices({ children, className }: { children: ReactNode; className: string }) {
+export function BookingChoices({ children, className, path }: { path: string; children: ReactNode; className: string }) {
   const router = useRouter();
   const [pending, navigate] = useTransition();
   const [choice, setChoice] = useState("");
 
   return (
-    <form method="get" action="/book" aria-busy={pending} onSubmit={(event) => {
+    <form method="get" action={path} aria-busy={pending} onSubmit={(event) => {
       event.preventDefault();
       if (pending) return;
       const button = (event.nativeEvent as SubmitEvent).submitter;
@@ -27,7 +27,7 @@ export function BookingChoices({ children, className }: { children: ReactNode; c
       const query = new URLSearchParams();
       data.forEach((value, key) => query.set(key, String(value)));
       setChoice(button instanceof HTMLButtonElement ? button.value : "");
-      navigate(() => router.push("/book?" + query));
+      navigate(() => router.push(path + "?" + query));
     }}>
       <fieldset disabled={pending} className={"min-w-0 " + className}>
         <Selection.Provider value={pending ? choice : null}>{children}</Selection.Provider>

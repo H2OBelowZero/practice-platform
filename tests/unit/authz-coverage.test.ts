@@ -32,6 +32,7 @@ const PUBLIC_PAGES: Record<string, { reason: string; own?: Own }> = {
   "app/contact/page.tsx": { reason: "public marketing page, static content" },
   "app/blog/page.tsx": { reason: "public marketing page, static content" },
   "app/blog/[slug]/page.tsx": { reason: "public blog post, static content" },
+  "app/(public)/book/demo/page.tsx": { reason: "public simulation with fictional session types, no patient data or booking writes" },
   "app/(public)/book/page.tsx": { reason: "booking starts anonymously (slots are public); booking itself needs requireRole in bookAppointment" },
   "app/(auth)/register/page.tsx": { reason: "sign-up form" },
   "app/(auth)/login/page.tsx": { reason: "sign-in form" },

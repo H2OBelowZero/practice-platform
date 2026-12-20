@@ -296,50 +296,25 @@ html:has(.site-menu-panel[open]) { overflow: hidden; }
 }
 
 .sinawe-mark {
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-sage-950);
-  white-space: nowrap;
+  display: block;
+  width: clamp(8rem, 15vw, 10.5rem);
+  max-width: 100%;
+  height: auto;
 }
+.sinawe-mark-light { filter: brightness(0) invert(1); }
+.site-footer .sinawe-mark { width: clamp(10rem, 20vw, 13rem); }
 
-.sinawe-mark-symbol {
-  position: relative;
-  font: italic 700 3.35rem / 0.78 Georgia, serif;
-  letter-spacing: -0.15em;
-  padding-inline-end: 0.1em;
-  text-shadow: -0.055em -0.035em var(--mark-accent, var(--color-gold-500));
-}
-
-.sinawe-mark-symbol svg {
+.brand-wave {
   position: absolute;
-  bottom: 0.08em;
-  left: 0.35em;
-  font-size: 0.24em;
-  color: var(--mark-accent, var(--color-gold-500));
-  transform: rotate(-14deg);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black 34%);
 }
-
-.sinawe-mark-type { display: grid; line-height: 0.9; }
-.sinawe-mark-type b { font-size: 1.55rem; letter-spacing: -0.075em; }
-.sinawe-mark-type span { color: var(--mark-accent, var(--color-sage-700)); font-size: 0.78rem; font-weight: 650; }
-.sinawe-mark-type i { margin-top: 0.12em; text-align: center; font: italic 0.77rem / 1 var(--font-script); }
-.sinawe-mark-light { --mark-accent: var(--color-gold-200); color: white; }
-
-.brand-wave { position: absolute; overflow: hidden; pointer-events: none; }
-.brand-wave > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.brand-wave .textile-pattern {
+.brand-wave > svg {
   position: absolute;
-  inset: 52% 0 0 44%;
-  transform: skewY(-12deg);
-  transform-origin: right center;
-  opacity: 0.66;
-  color: var(--color-gold-400);
-  background-color: var(--color-sage-900);
-  background-image:
-    linear-gradient(45deg, transparent 20%, currentColor 21% 25%, transparent 26% 45%, currentColor 46% 52%, transparent 53% 72%, currentColor 73% 77%, transparent 78%),
-    linear-gradient(-45deg, transparent 20%, currentColor 21% 25%, transparent 26% 45%, currentColor 46% 52%, transparent 53% 72%, currentColor 73% 77%, transparent 78%);
-  background-size: 1.85rem 1.85rem;
-  mask-image: linear-gradient(90deg, transparent, #000 60%);
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
 }
 
 .site-header { padding: 0.65rem 0.75rem 0; }
@@ -353,8 +328,8 @@ html:has(.site-menu-panel[open]) { overflow: hidden; }
 }
 .site-header-wave { display: none; }
 @media (min-width: 1200px) {
-  .site-header-frame > div { padding-right: 10rem; }
-  .site-header-wave { display: block; inset: 0 0 0 auto; width: 10rem; transform: scaleY(-1); }
+  .site-header-frame > div:not(.brand-wave) { padding-right: 9rem; }
+  .site-header-wave { display: block; inset: 0 0 0 auto; width: 9rem; transform: scaleY(-1); }
 }
 
 .site-footer {
@@ -365,13 +340,14 @@ html:has(.site-menu-panel[open]) { overflow: hidden; }
   background: linear-gradient(115deg, var(--color-sage-900), var(--color-sage-950));
 }
 .site-footer-wave {
-  inset: 0 0 auto auto;
-  width: min(60%, 40rem);
-  height: 4.75rem;
-  transform: scale(-1);
-  opacity: 0.45;
+  inset: -1px -1px auto;
+  height: clamp(3.5rem, 9vw, 8rem);
+  transform: scaleY(-1);
+  opacity: .65;
   z-index: -1;
+  mask-image: linear-gradient(to right, transparent 4%, black 94%);
 }
+
 
 [data-brand="sinawe"] .site-intro {
   margin: 0.95rem auto 0;
@@ -382,9 +358,9 @@ html:has(.site-menu-panel[open]) { overflow: hidden; }
   background: linear-gradient(112deg, var(--color-surface) 24%, var(--color-sage-100));
   box-shadow: var(--shadow-card);
 }
-.site-intro-wave { inset: auto 0 0 auto; width: 40%; height: 4.25rem; opacity: 0.65; }
+.site-intro-wave { inset: auto 0 0 auto; width: 40%; height: clamp(2.5rem, 6vw, 5rem); opacity: 0.65; }
 .site-cta { background: linear-gradient(115deg, var(--color-sage-900), var(--color-sage-950)); }
-.site-cta-wave { inset: auto 0 0 auto; width: min(48%, 28rem); height: 5.5rem; z-index: -1; opacity: 0.56; }
+.site-cta-wave { inset: auto 0 0 auto; width: 52%; height: clamp(3rem, 7vw, 6rem); z-index: -1; opacity: 0.56; }
 
 .sinawe-hero {
   position: relative;
@@ -435,9 +411,9 @@ html:has(.site-menu-panel[open]) { overflow: hidden; }
 }
 
 @media (max-width: 359px) {
-  .sinawe-mark-symbol { font-size: 2.7rem; }
-  .sinawe-mark-type b { font-size: 1.3rem; }
-  .sinawe-mark-type span { font-size: 0.66rem; }
+  .site-header { padding-inline: .35rem; }
+  .site-header-frame button[aria-haspopup] { font-size: 0; }
+  .site-header-frame button[aria-haspopup] svg { width: 20px; height: 20px; }
 }
 fieldset button[data-selected] {
   background: var(--color-sage-700);
