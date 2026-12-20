@@ -49,7 +49,7 @@
   --shadow-lift: 0 2px 4px color-mix(in srgb, var(--color-sage-950) 4%, transparent), 0 12px 28px -8px color-mix(in srgb, var(--color-sage-950) 14%, transparent);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-rise: rise 260ms var(--ease-out-expo) both;
+  --animate-rise: rise 300ms cubic-bezier(.2,.7,.25,1) backwards;
 }
 
 :root {
@@ -179,7 +179,7 @@
  * Everything else is continuity and feedback: each page settles in on navigation (.page-enter, the template.tsx files under app/app and app/portal),
  * the dashboard tiles arrive as one short list (.stagger, capped at 150ms), and hover/press states acknowledge the pointer. */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -200,14 +200,74 @@
 .draw .fill { animation: fade 900ms ease-out 900ms both; }
 
 /* Hoverable cards (dashboard tiles): lift on a soft shadow, accent edge. */
-.lift { transition: transform 120ms ease-out, box-shadow 120ms, border-color 120ms, background-color 120ms; }
-.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--color-gold-200); }
-.lift:active { transform: translateY(0); transition-duration: 100ms; }
+.lift { transition: translate 200ms ease-out, scale 180ms ease-out, box-shadow 140ms, border-color 140ms, background-color 140ms; }
+
+:root { --soft-ease: cubic-bezier(.22,.68,.28,1); }
+:where(a, button, summary) {
+  transition: color 135ms, background-color 135ms, border-color 135ms, box-shadow 140ms,
+              text-decoration-color 135ms, translate 190ms var(--soft-ease), scale 170ms var(--soft-ease);
+}
+.action-control, button:enabled {
+  transition-property: color, background-color, border-color, box-shadow, translate, scale;
+  transition-duration: 135ms, 135ms, 135ms, 140ms, 190ms, 170ms;
+  transition-timing-function: var(--soft-ease);
+}
+
+/* Keep the header steady while new content settles into place. */
+@keyframes settle {
+  from { opacity: .35; translate: 0 5px; }
+}
+@keyframes loading-sweep {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(335%); }
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--color-sage-700);
+  transition: opacity 140ms ease-out;
+}
+body:has(.navigation-pending, .booking-choices[aria-busy="true"], .booking-placeholder)::before {
+  opacity: 1;
+  transition-delay: 100ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-shell main, .booking-step { animation: settle 300ms var(--soft-ease) backwards; }
+  .site-shell main { transition: opacity 180ms ease-out; }
+  .site-shell:has(.navigation-pending) main { opacity: .82; transition-delay: 90ms; }
+  body::before {
+    width: 32%;
+    background: linear-gradient(90deg, transparent, var(--color-gold-400), var(--color-sage-700), transparent);
+  }
+  body:has(.navigation-pending, .booking-choices[aria-busy="true"], .booking-placeholder)::before {
+    animation: loading-sweep 1.25s ease-in-out infinite;
+  }
+  :is(.action-control, button:enabled, .lift):not([aria-disabled="true"], :disabled):active {
+    translate: 0 0;
+    scale: .97;
+    transition-duration: 85ms;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.action-control, button:enabled, .lift):not([aria-disabled="true"], :disabled, :active):hover {
+      translate: 0 -1px;
+    }
+    .lift:hover { box-shadow: var(--shadow-lift); border-color: var(--color-gold-200); }
+    .site-shell a.underline:hover { text-decoration-color: var(--color-gold-500); }
+    a .sinawe-mark, .service-icon, .action-control svg { transition: transform 210ms var(--soft-ease); }
+    a:hover .sinawe-mark, .service-card:hover .service-icon { transform: scale(1.025); }
+    .action-control:hover svg:last-child:not(:first-child) { transform: translateX(2px); }
+  }
+}
 
 /* Reduced motion: no movement or blur, no drawn lines (they render complete); colour and state feedback stay. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .lift:hover { transform: none; }
+  body:has(.navigation-pending, .booking-choices[aria-busy="true"], .booking-placeholder)::before { transition-delay: 0ms; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -225,7 +285,6 @@ button:enabled { cursor: pointer; }
 }
 button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: no-preference) {
-  button:enabled:active, .lift:active { scale: .97; }
   details[open] > :not(summary) { animation: rise 180ms ease-out; }
   .skeleton { animation: pulse-placeholder 900ms ease-in-out infinite alternate; }
 }

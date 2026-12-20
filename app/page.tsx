@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { BOOKING_HREF } from "@/lib/booking/entry";
+import Link from "@/components/ui/navigation-link";
 import { ADDRESS, LOCATION, MAP_URL, SITE, articlePath } from "@/lib/site";
 import { DEFAULT_DESCRIPTION, PRACTICE_TITLE, pageMeta, practiceSchema, websiteSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -30,7 +31,7 @@ export default function Home() {
             </h1>
             <p className="mt-5 max-w-xl text-xl text-ink-muted">{SITE.introduction}</p>
             <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
-              <LinkButton href="/book" className="rounded-full!"><Icon name="calendar" />Book an appointment<Icon name="chevron" /></LinkButton>
+              <LinkButton href={BOOKING_HREF} className="rounded-full!"><Icon name="calendar" />Book an appointment<Icon name="chevron" /></LinkButton>
               <LinkButton href="/contact" variant="secondary" className="rounded-full!"><Icon name="phone" />Contact the practice<Icon name="chevron" /></LinkButton>
             </div>
             <p className="mt-6 text-sm leading-relaxed">

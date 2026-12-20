@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { BOOKING_HREF } from "@/lib/booking/entry";
+import Link from "@/components/ui/navigation-link";
 import { cx } from "@/lib/cx";
 import { ADDRESS, CONTACT, NAV, SITE } from "@/lib/site";
 import { getCrisisText } from "@/lib/practice";
@@ -16,7 +17,7 @@ export async function SiteShell({ children, width }: { children: React.ReactNode
     <div className="site-shell flex min-h-dvh flex-col">
       <SkipLink />
       <SiteHeader name={SITE.practitioner} role={SITE.role} nav={NAV} branded={!!SITE.brand} />
-      <main id="main" tabIndex={-1} className={cx("flex-1", width && "page-enter mx-auto w-full px-5 py-10 sm:px-8 lg:py-14", width === "narrow" && "max-w-xl", width === "standard" && "max-w-5xl")}>{children}</main>
+      <main id="main" tabIndex={-1} className={cx("flex-1", width && "mx-auto w-full px-5 py-10 sm:px-8 lg:py-14", width === "narrow" && "max-w-xl", width === "standard" && "max-w-5xl")}>{children}</main>
       <div id="crisis-support" className={cx(CONTAINER, "scroll-mt-24 py-7")}><EmergencyNotice text={crisis} /></div>
       <footer className={cx("on-dark bg-sage-950 text-sage-300", SITE.brand && "site-footer")}>
         {SITE.brand && <BrandWave className="site-footer-wave" />}
@@ -29,7 +30,7 @@ export async function SiteShell({ children, width }: { children: React.ReactNode
               {NAV.map(({ href, label }) => <li key={href}><Link href={href} className="text-white no-underline hover:text-gold-200 hover:underline">{label}</Link></li>)}
             </ul>
           </nav>
-          <Link href="/book" className="inline-flex min-h-11 min-w-25 items-center justify-center rounded-xl border border-gold-200 bg-sage-700 px-5 font-semibold text-white no-underline hover:bg-sage-800 hover:text-white">Book</Link>
+          <Link href={BOOKING_HREF} className="action-control inline-flex min-h-11 min-w-25 items-center justify-center rounded-xl border border-gold-200 bg-sage-700 px-5 font-semibold text-white no-underline hover:bg-sage-800 hover:text-white">Book</Link>
         </div>
         <div className={cx(CONTAINER, "relative grid gap-6 py-7 md:grid-cols-[1.2fr_1fr_1fr]")}>
           <div>

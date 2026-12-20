@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { BOOKING_DEMO, BOOKING_HREF } from "@/lib/booking/entry";
+import Link from "@/components/ui/navigation-link";
 import { listPublicSessions } from "@/lib/booking/public-sessions";
 import { durationLabel, formatLabel } from "@/lib/booking/labels";
 import { formatZar } from "@/lib/money";
@@ -25,7 +26,7 @@ export default async function FeesPage() {
               {sessions.map((session) => (
                 <div key={session.id} className="flex items-start justify-between gap-4 py-4">
                   <dt>
-                    <Link href={`/book?type=${encodeURIComponent(session.id)}`} className="font-semibold underline">{session.name}</Link>
+                    <Link href={BOOKING_DEMO ? BOOKING_HREF : `/book?type=${encodeURIComponent(session.id)}`} className="font-semibold underline">{session.name}</Link>
                     <div className="mt-1 text-sm text-ink-muted">{durationLabel(session.duration_min)} · {formatLabel(session.format)}</div>
                   </dt>
                   <dd className="shrink-0 font-semibold">{formatZar(session.fee_cents)}</dd>

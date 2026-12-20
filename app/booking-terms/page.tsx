@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { BOOKING_HREF } from "@/lib/booking/entry";
+import Link from "@/components/ui/navigation-link";
 import { pageMeta } from "@/lib/seo";
 import { SiteShell } from "@/components/site/site-shell";
 import { CONTAINER, PageIntro } from "@/components/site/parts";
@@ -22,7 +23,7 @@ export default function BookingTermsPage() {
             <h2 className="text-2xl">If you need to change a booking</h2>
             <p className="mt-2 text-ink-muted">Use the <Link href="/login" className="underline">client portal</Link> to change or cancel an eligible appointment. For other bookings, follow the instructions in your confirmation or <Link href="/contact" className="underline">contact the practice</Link>.</p>
           </section>
-          <div><LinkButton href="/book">See available sessions</LinkButton></div>
+          <div><LinkButton href={BOOKING_HREF}>See available sessions</LinkButton></div>
         </div>
       </div>
     </SiteShell>

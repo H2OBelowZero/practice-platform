@@ -17,12 +17,15 @@ async function sampleSlots(id: string, date: string) {
 }
 
 export default async function DemoPage({ searchParams }: { searchParams: Promise<BookingParams> }) {
+  const params = await searchParams;
   return (
     <>
       <p className="mb-6 max-w-3xl rounded-xl bg-sage-100 px-4 py-3 text-sm text-sage-900">
         <strong>Test mode</strong> · All times and fees are examples. No real booking or payment will be made.
       </p>
-      <BookingJourney sp={await searchParams} types={sessions} getSlots={sampleSlots} demo />
+      <div key={[params.type, params.date, params.start, params.step].join(":")} className="booking-step">
+        <BookingJourney sp={params} types={sessions} getSlots={sampleSlots} demo />
+      </div>
     </>
   );
 }

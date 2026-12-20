@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { signIn } from "../actions";
 import { Field, FormError, SubmitButton } from "../ui";
 

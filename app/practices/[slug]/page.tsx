@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { BOOKING_HREF } from "@/lib/booking/entry";
+import Link from "@/components/ui/navigation-link";
 import { notFound } from "next/navigation";
 import { LOCATION, SITE, servicePath } from "@/lib/site";
 import { breadcrumbSchema, pageMeta, serviceSchema } from "@/lib/seo";
@@ -34,7 +35,7 @@ export default async function ServicePage({ params }: Props) {
           <section><h2 className="text-2xl">Appointment format</h2><p className="mt-2 text-ink-muted">{service.format}</p></section>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <LinkButton href={service.enquiry ? "/contact" : "/book"}>{service.enquiry ? "Ask about this service" : "See available sessions"}</LinkButton>
+          <LinkButton href={service.enquiry ? "/contact" : BOOKING_HREF}>{service.enquiry ? "Ask about this service" : "See available sessions"}</LinkButton>
           <LinkButton href="/fees" variant="secondary">Fees and medical aid</LinkButton>
         </div>
       </div>

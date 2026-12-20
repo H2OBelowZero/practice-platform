@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";

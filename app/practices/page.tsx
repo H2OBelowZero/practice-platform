@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { SITE, LOCATION } from "@/lib/site";
 import { SiteShell } from "@/components/site/site-shell";
 import { CONTAINER, CtaBand, PageIntro, ServiceList } from "@/components/site/parts";

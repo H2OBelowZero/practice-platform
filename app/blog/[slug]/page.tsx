@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { notFound } from "next/navigation";
 import { SITE, articlePath } from "@/lib/site";
 import { JsonLd } from "@/components/site/json-ld";

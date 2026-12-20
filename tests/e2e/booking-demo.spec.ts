@@ -1,10 +1,20 @@
+import { BOOKING_DEMO, BOOKING_HREF } from "../../lib/booking/entry";
 import { expect, test } from "@playwright/test";
 
 test("sample booking stays in test mode through confirmation @mobile", async ({ page }, testInfo) => {
-  await page.goto("/book/demo");
+  const mobile = testInfo.project.name.includes("mobile");
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  const book = header.getByRole("link", { name: "Book", exact: true });
+  await expect(book).toHaveAttribute("href", BOOKING_HREF);
+  await expect(page.locator("footer").getByRole("link", { name: "Book", exact: true })).toHaveAttribute("href", BOOKING_HREF);
+  const hero = page.getByRole("link", { name: "Book an appointment", exact: true });
+  await expect(hero).toHaveAttribute("href", BOOKING_HREF);
+  if (BOOKING_DEMO) await (mobile ? book : hero).click();
+  else await page.goto("/book/demo");
+  await expect(page).toHaveURL(/\/book\/demo$/);
   await expect(page.getByText("Test mode", { exact: true })).toBeVisible();
   await expect(page.locator('button[name="type"]')).toHaveCount(3);
-  const mobile = testInfo.project.name.includes("mobile");
   const session = mobile ? "Video follow-up" : "Initial consultation";
   await page.getByRole("button", { name: new RegExp(session) }).click();
   await page.getByRole("button", { name: "Show available times" }).click();

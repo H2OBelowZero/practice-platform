@@ -9,7 +9,7 @@ export function Choice({ name, value, className, children }: {
   name: string; value: string; className: string; children: ReactNode;
 }) {
   const selected = useContext(Selection);
-  return <button type="submit" name={name} value={value} className={className}
+  return <button type="submit" name={name} value={value} className={"action-control " + className}
                  data-selected={selected === value || undefined}>{children}</button>;
 }
 
@@ -19,7 +19,7 @@ export function BookingChoices({ children, className, path }: { path: string; ch
   const [choice, setChoice] = useState("");
 
   return (
-    <form method="get" action={path} aria-busy={pending} onSubmit={(event) => {
+    <form className="booking-choices" method="get" action={path} aria-busy={pending} onSubmit={(event) => {
       event.preventDefault();
       if (pending) return;
       const button = (event.nativeEvent as SubmitEvent).submitter;

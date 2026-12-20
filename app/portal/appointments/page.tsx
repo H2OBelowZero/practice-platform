@@ -1,3 +1,4 @@
+import { BOOKING_HREF } from "@/lib/booking/entry";
 import Link from "next/link";
 import { requireRole } from "@/lib/auth/session";
 import { isActiveStatus, guardianMayBook, insideCancellationWindow, portalMayChange } from "@/lib/appointments/rules";
@@ -74,7 +75,7 @@ export default async function PortalAppointments({ searchParams }: { searchParam
 
   return (
     <>
-      <PageHeader title="Appointments" description="Your upcoming and past sessions." actions={<LinkButton href="/book">Book an appointment</LinkButton>} />
+      <PageHeader title="Appointments" description="Your upcoming and past sessions." actions={<LinkButton href={BOOKING_HREF}>Book an appointment</LinkButton>} />
       {notice && <Notice tone="success">{notice}</Notice>}
       {appts.error && <Notice tone="error">We could not load your appointments. Please refresh the page.</Notice>}
 

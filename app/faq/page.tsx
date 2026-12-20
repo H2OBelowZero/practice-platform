@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { QUESTIONS } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { SiteShell } from "@/components/site/site-shell";

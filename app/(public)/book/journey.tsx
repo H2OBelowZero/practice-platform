@@ -1,6 +1,6 @@
 import type { supabaseServer } from "@/lib/supabase/server";
 import { AvailableCount, BookingChoices, Choice } from "./choices";
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth/session";
 import { BOOKING_ERROR_TEXT, isBookingErrorCode } from "@/lib/booking/errors";

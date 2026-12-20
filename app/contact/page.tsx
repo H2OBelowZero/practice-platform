@@ -1,5 +1,6 @@
+import { BOOKING_HREF } from "@/lib/booking/entry";
 import { CopyEmail } from "./copy-email";
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { ADDRESS, CONTACT, LOCATION, MAP_URL, SITE } from "@/lib/site";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
@@ -20,7 +21,7 @@ export default function Contact() {
           <h2 className="text-2xl">Arrange an appointment</h2>
           <p className="mt-3 max-w-prose text-ink-muted">See session options and prices online. If the service you need is missing from the booking page, contact the practice first.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <LinkButton href="/book">See available sessions</LinkButton>
+            <LinkButton href={BOOKING_HREF}>See available sessions</LinkButton>
             {CONTACT.whatsApp && <a href={CONTACT.whatsApp} className="self-center font-semibold underline" rel="noreferrer">WhatsApp the practice</a>}
           </div>
           {(CONTACT.email || CONTACT.phone) && (

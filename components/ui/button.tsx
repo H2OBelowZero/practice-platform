@@ -1,12 +1,11 @@
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import type { ButtonHTMLAttributes, ComponentProps } from "react";
 import { cx } from "@/lib/cx";
 
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
 
 const BASE =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-base font-semibold leading-tight no-underline " +
-  "transition-[color,background-color,border-color,box-shadow,scale] duration-[120ms] ease-out motion-safe:active:scale-[0.97] active:duration-75 " +
+  "action-control inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-base font-semibold leading-tight no-underline " +
   "disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: "bg-sage-700 text-white shadow-[0_3px_8px_-2px_color-mix(in_srgb,var(--color-sage-900)_45%,transparent)] hover:bg-sage-800 hover:text-white hover:shadow-lift",

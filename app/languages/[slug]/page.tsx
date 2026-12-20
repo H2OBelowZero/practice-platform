@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/navigation-link";
 import { notFound } from "next/navigation";
 import { SITE, guidePath } from "@/lib/site";
 import { languageAlternates, pageMeta } from "@/lib/seo";

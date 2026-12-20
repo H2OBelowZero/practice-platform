@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { BOOKING_HREF } from "@/lib/booking/entry";
+import Link from "@/components/ui/navigation-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
@@ -52,7 +53,7 @@ export function SiteHeader({ name, role, nav, branded }: {
         <div className="flex items-center gap-2">
           {/* Wrapped, not `hidden` on the link: buttonClass sets inline-flex, which wins over a bare `hidden`. */}
           <span className="hidden sm:block"><Link href="/login" className={buttonClass("secondary", "px-4")}>Client portal</Link></span>
-          <Link href="/book" className={buttonClass("primary", "px-3 sm:px-4")}>Book</Link>
+          <Link href={BOOKING_HREF} className={buttonClass("primary", "px-3 sm:px-4")}>Book</Link>
           <span className="lg:hidden">
             <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" aria-haspopup="dialog" onClick={() => { menu.current?.showModal(); setOpen(true); }} className={buttonClass("quiet", "px-2 sm:px-3")}>
               <svg viewBox="0 0 16 16" width="1.2em" height="1.2em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">

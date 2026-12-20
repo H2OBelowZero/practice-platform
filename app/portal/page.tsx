@@ -1,3 +1,4 @@
+import { BOOKING_HREF } from "@/lib/booking/entry";
 import { requireRole } from "@/lib/auth/session";
 import { formatZar } from "@/lib/money";
 import { loadPortalPayments } from "@/lib/portal/load";
@@ -34,7 +35,7 @@ export default async function PortalHome() {
       <Card>
         <h2 className="mb-2">Need a session?</h2>
         <p className="mb-4 text-ink-muted">Choose a time that suits you.</p>
-        <LinkButton href="/book">Book an appointment</LinkButton>
+        <LinkButton href={BOOKING_HREF}>Book an appointment</LinkButton>
       </Card>
     </>
   );
