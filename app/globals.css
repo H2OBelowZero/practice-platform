@@ -49,7 +49,7 @@
   --shadow-lift: 0 2px 4px color-mix(in srgb, var(--color-sage-950) 4%, transparent), 0 12px 28px -8px color-mix(in srgb, var(--color-sage-950) 14%, transparent);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-rise: rise 560ms var(--ease-out-expo) both;
+  --animate-rise: rise 260ms var(--ease-out-expo) both;
 }
 
 :root {
@@ -88,7 +88,7 @@
   @media (min-width: 640px) { h1 { font-size: 2.125rem; } }
   p { text-wrap: pretty; }
 
-  a { color: var(--color-blue-700); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color 150ms; }
+  a { color: var(--color-blue-700); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color 120ms; }
   a:hover { color: var(--color-blue-800); }
 
   /* Money, times and counts line up in columns. */
@@ -177,21 +177,21 @@
 /* ---- Motion ----
  * One authored moment: the accent linework in the sidebar and the public pages draws itself once on load (.draw).
  * Everything else is continuity and feedback: each page settles in on navigation (.page-enter, the template.tsx files under app/app and app/portal),
- * the dashboard tiles arrive as one short list (.stagger, capped at 6 x 45ms), and hover/press states acknowledge the pointer. */
+ * the dashboard tiles arrive as one short list (.stagger, capped at 150ms), and hover/press states acknowledge the pointer. */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes fade { from { opacity: 0; } }
 
 .page-enter { animation: var(--animate-rise); }
 .stagger > * { animation: var(--animate-rise); }
-.stagger > :nth-child(2) { animation-delay: 45ms; }
-.stagger > :nth-child(3) { animation-delay: 90ms; }
-.stagger > :nth-child(4) { animation-delay: 135ms; }
-.stagger > :nth-child(5) { animation-delay: 180ms; }
-.stagger > :nth-child(n + 6) { animation-delay: 225ms; }
+.stagger > :nth-child(2) { animation-delay: 30ms; }
+.stagger > :nth-child(3) { animation-delay: 60ms; }
+.stagger > :nth-child(4) { animation-delay: 90ms; }
+.stagger > :nth-child(5) { animation-delay: 120ms; }
+.stagger > :nth-child(n + 6) { animation-delay: 150ms; }
 
 /* SVG paths carry pathLength="1" so the dash maths is the same for every curve. */
 .draw path { stroke-dasharray: 1; animation: draw 1800ms var(--ease-out-expo) 200ms both; }
@@ -200,7 +200,7 @@
 .draw .fill { animation: fade 900ms ease-out 900ms both; }
 
 /* Hoverable cards (dashboard tiles): lift on a soft shadow, accent edge. */
-.lift { transition: transform 260ms var(--ease-out-expo), box-shadow 260ms var(--ease-out-expo), border-color 200ms, background-color 200ms; }
+.lift { transition: transform 120ms ease-out, box-shadow 120ms, border-color 120ms, background-color 120ms; }
 .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--color-gold-200); }
 .lift:active { transform: translateY(0); transition-duration: 100ms; }
 
@@ -213,9 +213,41 @@
   html { scroll-behavior: smooth; }
 }
 
-/* Spinner used by loading buttons (text label stays; this is decoration, aria-busy carries the state). */
-@keyframes spin { to { transform: rotate(360deg); } }
-.spinner { width: 1em; height: 1em; border-radius: 9999px; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
+
+body { font-variant-numeric: tabular-nums; }
+button, summary, #site-menu a { min-height: 44px; min-width: 44px; }
+input:not([type="checkbox"], [type="radio"]), textarea, select { font-size: max(16px, 1rem); }
+button:enabled { cursor: pointer; }
+.site-shell main a.inline-block { min-height: 44px; }
+@media (max-width: 639px) {
+  .site-header-frame > div { gap: .25rem; padding-inline: .5rem; }
+  .site-header-frame button[aria-haspopup] { padding-inline: .5rem; }
+}
+button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: no-preference) {
+  button:enabled:active, .lift:active { scale: .97; }
+  details[open] > :not(summary) { animation: rise 180ms ease-out; }
+  .skeleton { animation: pulse-placeholder 900ms ease-in-out infinite alternate; }
+}
+@keyframes pulse-placeholder { to { opacity: .45; } }
+
+.site-menu-panel {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 32rem);
+  max-width: 100%;
+  max-height: 90dvh;
+  padding: 0 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: 1.5rem 1.5rem 0 0;
+  overscroll-behavior: contain;
+}
+.site-menu-panel[open] { animation: rise 200ms ease-out; }
+.site-menu-panel::backdrop { background: rgb(18 28 26 / 48%); animation: fade 180ms ease-out; }
+html:has(.site-menu-panel[open]) { overflow: hidden; }
+
 
 /* Keep the phone bottom nav from covering content, including on devices with a home indicator. */
 .has-bottom-nav { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
@@ -239,10 +271,10 @@
  * .hero-in  the one authored load moment: hero lines arrive in sequence. */
 @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .hero-in > * { animation: var(--animate-rise); }
-.hero-in > :nth-child(2) { animation-delay: 90ms; }
-.hero-in > :nth-child(3) { animation-delay: 180ms; }
-.hero-in > :nth-child(4) { animation-delay: 270ms; }
-.hero-in > :nth-child(n + 5) { animation-delay: 360ms; }
+.hero-in > :nth-child(2) { animation-delay: 30ms; }
+.hero-in > :nth-child(3) { animation-delay: 60ms; }
+.hero-in > :nth-child(4) { animation-delay: 90ms; }
+.hero-in > :nth-child(n + 5) { animation-delay: 120ms; }
 
 .thread::before, .thread::after { content: ""; position: absolute; left: 0.6875rem; top: 0.5rem; bottom: 0.5rem; width: 2px; border-radius: 2px; }
 .thread::before { background: var(--color-line); }
@@ -407,3 +439,11 @@
   .sinawe-mark-type b { font-size: 1.3rem; }
   .sinawe-mark-type span { font-size: 0.66rem; }
 }
+fieldset button[data-selected] {
+  background: var(--color-sage-700);
+  color: white;
+  border-color: var(--color-sage-700);
+}
+fieldset button[data-selected] > span { color: inherit; }
+.copy-feedback { transition: opacity 180ms ease-out, transform 180ms ease-out; }
+.copy-feedback:empty { opacity: 0; transform: translateY(12px); }

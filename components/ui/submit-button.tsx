@@ -3,7 +3,7 @@
 import { useFormStatus } from "react-dom";
 import { Button, type ButtonVariant } from "./button";
 
-/** Submit button for server-action forms: shows `pendingLabel` and a spinner while the form is submitting. */
+/** Submit button for server-action forms: shows `pendingLabel` while the form is submitting. */
 export function SubmitButton({ children, pendingLabel, variant = "primary", className }: {
   children: React.ReactNode; pendingLabel?: string; variant?: ButtonVariant; className?: string;
 }) {

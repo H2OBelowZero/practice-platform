@@ -22,25 +22,25 @@ export default function Home() {
       <section className={cx("overflow-hidden border-b border-line", SITE.brand && "sinawe-hero")}>
         {SITE.brand && <BrandWave className="hero-wave" />}
         <div className={cx(CONTAINER, "grid items-center gap-10 pt-12 pb-12 sm:pt-16 sm:pb-16", SITE.portrait && "md:grid-cols-[1.3fr_1fr]")}>
-          <div>
+          <div className="hero-in">
             <TextileAccent className="mb-4" />
             <p className="mb-5 font-medium text-sage-700">{SITE.role}{LOCATION && <span> · {LOCATION}</span>}</p>
             <h1 className="max-w-[15ch] text-[clamp(2.65rem,6.8vw,5.2rem)] leading-[1.04] tracking-[-0.055em]">
               {SITE.brand ? <>A space for the conversations <span className="text-sage-700">that matter.</span></> : SITE.headline}
             </h1>
             <p className="mt-5 max-w-xl text-xl text-ink-muted">{SITE.introduction}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
               <LinkButton href="/book" className="rounded-full!"><Icon name="calendar" />Book an appointment<Icon name="chevron" /></LinkButton>
               <LinkButton href="/contact" variant="secondary" className="rounded-full!"><Icon name="phone" />Contact the practice<Icon name="chevron" /></LinkButton>
             </div>
             <p className="mt-6 text-sm leading-relaxed">
-              <Link href="/languages" className="font-medium underline">{SITE.languageNames.join(" · ")}</Link>
+              <Link href="/languages" className="inline-flex min-h-11 items-center font-medium underline">{SITE.languageNames.join(" · ")}</Link>
             </p>
           </div>
           {SITE.portrait && (
             <div className="mx-auto w-full max-w-[25rem] md:justify-self-end">
               <Portrait priority />
-              <Link href="/about" className={cx("mt-2 block text-center text-sm font-semibold underline", SITE.brand && "portrait-caption")}>{SITE.practitioner}</Link>
+              <Link href="/about" className={cx("mt-2 flex min-h-11 items-center justify-center text-center text-sm font-semibold underline", SITE.brand && "portrait-caption")}>{SITE.practitioner}</Link>
             </div>
           )}
         </div>

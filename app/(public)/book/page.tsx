@@ -1,3 +1,4 @@
+import { AvailableCount, BookingChoices, Choice } from "./choices";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth/session";
@@ -70,15 +71,15 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
             <Link className="underline" href="/contact">Contact the practice</Link> about an appointment.
           </Notice>
         ) : (
-          <form method="get" action="/book" className="grid gap-4">
+          <BookingChoices className="stagger grid gap-4">
             {types.map((t) => (
-              <button key={t.id} type="submit" name="type" value={t.id}
-                      className="rounded-card border border-line bg-surface p-5 text-left shadow-card transition-colors duration-150 hover:border-sage-500 hover:bg-sage-100">
+              <Choice key={t.id} name="type" value={t.id}
+                      className="rounded-card border border-line bg-surface p-5 text-left shadow-card transition-colors duration-[120ms] hover:border-sage-500 hover:bg-sage-100">
                 <span className="block font-serif text-xl font-semibold">{t.name}</span>
                 <span className="mt-1 block text-ink-muted">{durationLabel(t.duration_min)} · {formatLabel(t.format)} · {formatZar(t.fee_cents)}</span>
-              </button>
+              </Choice>
             ))}
-          </form>
+          </BookingChoices>
         )}
         <p className="mt-6 text-sm text-ink-muted">For a service that isn’t listed, <Link className="underline" href="/contact">contact the practice</Link>. Read about <Link className="underline" href="/fees">fees and medical aid</Link> or <Link className="underline" href="/privacy">website privacy</Link>.</p>
       </div>
@@ -97,33 +98,33 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
         <Steps current={2} />
         <Summary type={type} />
         {errorNotice}
-        <form method="get" action="/book" className="mb-8 flex flex-wrap items-end gap-3">
+        <BookingChoices className="mb-8 flex flex-wrap items-end gap-3">
           <input type="hidden" name="type" value={type.id} />
           <div className="min-w-56 flex-1">
             <Input id="date" label="Date" type="date" required min={range.min} max={range.max} defaultValue={date ?? range.min}
                    hint={`Available from ${sastDateLabel(range.min)} up to 60 days ahead.`} />
           </div>
           <Button type="submit" variant="secondary" className="mb-5">Show available times</Button>
-        </form>
+        </BookingChoices>
         {date !== undefined && !dateOk && <Notice tone="warning">Please choose a date between {sastDateLabel(range.min)} and {sastDateLabel(range.max)}.</Notice>}
         {slotsFailed && <Notice tone="error">We could not load the available times. Please try again in a moment.</Notice>}
         {dateOk && !slotsFailed && (
           <section aria-labelledby="slots-h">
             <h2 id="slots-h" className="mb-1">{sastDateLabel(date)}</h2>
-            <p className="mb-4 text-sm text-ink-muted">Times are South African Standard Time (SAST).</p>
+            <p className="mb-4 text-sm text-ink-muted">{slots.length > 0 && <AvailableCount total={slots.length} />}Times are South African Standard Time (SAST).</p>
             {slots.length === 0 ? (
               <Notice tone="info">There are no free times on this day. Please try another date.</Notice>
             ) : (
-              <form method="get" action="/book" className="flex flex-wrap gap-3">
+              <BookingChoices className="flex flex-wrap gap-3">
                 <input type="hidden" name="type" value={type.id} />
                 <input type="hidden" name="date" value={date} />
                 {slots.map((iso) => (
-                  <button key={iso} type="submit" name="start" value={iso}
-                          className="min-h-11 min-w-24 rounded-xl border border-line-strong bg-surface px-4 py-2 text-base font-medium tabular-nums transition-colors duration-150 hover:border-sage-700 hover:bg-sage-100">
+                  <Choice key={iso} name="start" value={iso}
+                          className="min-h-11 min-w-24 rounded-xl border border-line-strong bg-surface px-4 py-2 text-base font-medium tabular-nums transition-colors duration-[120ms] hover:border-sage-700 hover:bg-sage-100">
                     {sastTime(iso)}
-                  </button>
+                  </Choice>
                 ))}
-              </form>
+              </BookingChoices>
             )}
           </section>
         )}

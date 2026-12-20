@@ -69,7 +69,7 @@ const SERVICE_ICONS: Partial<Record<string, IconName>> = {
 
 export function ServiceList({ services }: { services: readonly Service[] }) {
   return (
-    <ul className={SITE.brand ? "service-grid grid gap-3 sm:grid-cols-2" : "divide-y divide-line border-y border-line"}>
+    <ul className={SITE.brand ? "stagger service-grid grid gap-3 sm:grid-cols-2" : "stagger divide-y divide-line border-y border-line"}>
       {services.map((service) => (
         <li key={service.slug} id={service.legacyIds?.[0]} className="scroll-mt-24">
           {service.legacyIds?.slice(1).map((id) => <span key={id} id={id} className="block scroll-mt-24" />)}

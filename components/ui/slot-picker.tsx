@@ -11,16 +11,16 @@ import { FormError } from "./form-error";
 export function SlotPicker({ action, id, slots, legend }: {
   action: (id: string, startIso: string) => Promise<ActionState>; id: string; slots: { iso: string; label: string }[]; legend: string;
 }) {
-  const [state, run] = useActionState(async (_prev: ActionState, fd: FormData): Promise<ActionState> => action(id, String(fd.get("start") ?? "")), null);
+  const [state, run, pending] = useActionState(async (_prev: ActionState, fd: FormData): Promise<ActionState> => action(id, String(fd.get("start") ?? "")), null);
   return (
     <form action={run}>
       <FormError message={state?.error} state={state} />
-      <fieldset>
+      <fieldset disabled={pending} aria-busy={pending}>
         <legend className="sr-only">{legend}</legend>
         <div className="flex flex-wrap gap-3">
           {slots.map((s) => (
             <button key={s.iso} type="submit" name="start" value={s.iso}
-                    className="min-h-11 min-w-24 rounded-xl border border-line-strong bg-surface px-4 py-2 text-base font-medium tabular-nums transition-colors duration-150 hover:border-sage-700 hover:bg-sage-100">
+                    className="min-h-11 min-w-24 rounded-xl border border-line-strong bg-surface px-4 py-2 text-base font-medium tabular-nums transition-colors duration-[120ms] hover:border-sage-700 hover:bg-sage-100">
               {s.label}
             </button>
           ))}

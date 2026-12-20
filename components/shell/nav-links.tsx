@@ -22,7 +22,7 @@ export function NavLinks({ items, variant, label }: { items: NavItem[]; variant:
             <li key={it.href} className={variant === "bottom" ? "min-w-0" : undefined}>
               <Link href={it.href} aria-current={active ? "page" : undefined}
                     className={cx(
-                      "flex items-center no-underline transition-[color,background-color,border-color,box-shadow] duration-200",
+                      "flex items-center no-underline transition-[color,background-color,border-color,box-shadow] duration-[120ms]",
                       variant === "sidebar" && "min-h-11 gap-3 rounded-xl px-3 py-2 text-[0.95rem]",
                       variant === "sidebar" && (active
                         ? "bg-gold-200 font-semibold text-sage-900 shadow-[0_1px_2px_rgb(0_0_0/0.12)] hover:text-sage-900"

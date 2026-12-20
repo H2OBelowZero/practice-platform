@@ -6,7 +6,7 @@ export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
 
 const BASE =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-base font-semibold leading-tight no-underline " +
-  "transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out active:scale-[0.98] active:duration-75 " +
+  "transition-[color,background-color,border-color,box-shadow,scale] duration-[120ms] ease-out motion-safe:active:scale-[0.97] active:duration-75 " +
   "disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100 aria-disabled:cursor-not-allowed aria-disabled:opacity-60";
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: "bg-sage-700 text-white shadow-[0_3px_8px_-2px_color-mix(in_srgb,var(--color-sage-900)_45%,transparent)] hover:bg-sage-800 hover:text-white hover:shadow-lift",
@@ -20,11 +20,10 @@ export const buttonClass = (variant: ButtonVariant = "primary", extra?: string) 
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant; loading?: boolean };
 
-/** `loading` keeps the label, shows a spinner, disables the button and sets aria-busy. */
+/** `loading` keeps the label, disables the button and sets aria-busy. */
 export function Button({ variant = "primary", loading = false, disabled, className, children, type = "button", ...rest }: Props) {
   return (
     <button type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={buttonClass(variant, className)} {...rest}>
-      {loading && <span className="spinner" aria-hidden="true" />}
       {children}
     </button>
   );

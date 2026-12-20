@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { buttonClass } from "@/components/ui/button";
 import { BrandWave, SinaweMark } from "@/components/shell/ornament";
@@ -17,21 +17,22 @@ export function SiteHeader({ name, role, nav, branded }: {
 }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  useEffect(() => setOpen(false), [path]);
+  const menu = useRef<HTMLDialogElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const close = () => menu.current?.close();
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    const desktop = matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
 
   const link = (href: string, label: string, mobile?: boolean) => (
-    <Link key={href} href={href} onClick={mobile ? () => setOpen(false) : undefined} aria-current={isActive(path, href) ? "page" : undefined}
-          className={cx("group relative text-[0.95rem] font-medium no-underline transition-colors duration-200",
+    <Link key={href} href={href} onClick={mobile ? close : undefined} aria-current={isActive(path, href) ? "page" : undefined}
+          className={cx("group relative text-[0.95rem] font-medium no-underline transition-colors duration-[120ms]",
             isActive(path, href) ? "text-sage-900" : "text-ink-muted hover:text-sage-900",
-            mobile ? "block rounded-xl px-3 py-3 text-lg hover:bg-sage-100 aria-[current=page]:bg-gold-100" : "px-1 py-2")}>
+            mobile ? "block rounded-xl px-3 py-3 text-lg hover:bg-sage-100 aria-[current=page]:bg-gold-100" : "inline-flex min-h-11 items-center px-1 py-2")}>
       {label}
-      {!mobile && <span aria-hidden="true" className={cx("absolute inset-x-1 -bottom-0.5 h-0.5 origin-left rounded bg-gold-500 transition-transform duration-300 ease-out",
+      {!mobile && <span aria-hidden="true" className={cx("absolute inset-x-1 -bottom-0.5 h-0.5 origin-left rounded bg-gold-500 transition-transform duration-[120ms] ease-out",
         isActive(path, href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")} />}
     </Link>
   );
@@ -53,7 +54,7 @@ export function SiteHeader({ name, role, nav, branded }: {
           <span className="hidden sm:block"><Link href="/login" className={buttonClass("secondary", "px-4")}>Client portal</Link></span>
           <Link href="/book" className={buttonClass("primary", "px-3 sm:px-4")}>Book</Link>
           <span className="lg:hidden">
-            <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)} className={buttonClass("quiet", "px-2 sm:px-3")}>
+            <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" aria-haspopup="dialog" onClick={() => { menu.current?.showModal(); setOpen(true); }} className={buttonClass("quiet", "px-2 sm:px-3")}>
               <svg viewBox="0 0 16 16" width="1.2em" height="1.2em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <path d={open ? "M4 4l8 8M12 4l-8 8" : "M2.5 5h11M2.5 11h11"} />
               </svg>
@@ -62,12 +63,28 @@ export function SiteHeader({ name, role, nav, branded }: {
           </span>
         </div>
       </div>
-        <nav id="site-menu" hidden={!open} aria-label="Menu" className="relative border-t border-line/70 px-4 pb-4 pt-2 sm:px-8 lg:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col">
-            {nav.map((n) => link(n.href, n.label, true))}
-            <div className="mt-3 sm:hidden"><Link href="/login" className={buttonClass("secondary", "w-full")}>Client portal</Link></div>
+        <dialog ref={menu} id="site-menu" aria-label="Site menu" className="site-menu-panel"
+                onClose={() => setOpen(false)}
+                onClick={(event) => { if (event.target === event.currentTarget && event.clientY < event.currentTarget.getBoundingClientRect().top) close(); }}
+                onTouchStart={(event) => {
+                  const touch = event.touches[0];
+                  start.current = event.touches.length === 1 && event.currentTarget.scrollTop <= 0
+                    ? { x: touch.clientX, y: touch.clientY } : null;
+                }}
+                onTouchEnd={(event) => {
+                  const touch = event.changedTouches[0];
+                  const origin = start.current;
+                  start.current = null;
+                  if (origin && touch.clientY - origin.y > 80 && Math.abs(touch.clientX - origin.x) < 60) close();
+                }}>
+          <div aria-hidden="true" className="mx-auto my-3 h-1 w-10 rounded-full bg-line-strong" />
+          <div className="flex items-center justify-between border-b border-line pb-2">
+            <strong className="font-display text-xl">Menu</strong>
+            <button className={buttonClass("quiet")} onClick={close} aria-label="Close menu">Close ×</button>
           </div>
-        </nav>
+          <nav aria-label="Menu" className="stagger my-3">{nav.map((n) => link(n.href, n.label, true))}</nav>
+          <Link href="/login" onClick={close} className={buttonClass("secondary", "w-full")}>Client portal</Link>
+        </dialog>
       </div>
     </header>
   );

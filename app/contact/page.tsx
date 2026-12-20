@@ -1,3 +1,4 @@
+import { CopyEmail } from "./copy-email";
 import Link from "next/link";
 import { ADDRESS, CONTACT, LOCATION, MAP_URL, SITE } from "@/lib/site";
 import { breadcrumbSchema, pageMeta } from "@/lib/seo";
@@ -25,7 +26,7 @@ export default function Contact() {
           {(CONTACT.email || CONTACT.phone) && (
             <>
               <ul className="mt-6 space-y-2">
-                {CONTACT.email && <li>Email <a href={CONTACT.email} className="break-all font-medium underline">{SITE.email}</a></li>}
+                {CONTACT.email && <li>Email <a href={CONTACT.email} className="break-all font-medium underline">{SITE.email}</a> <CopyEmail email={SITE.email!} /></li>}
                 {CONTACT.phone && <li>Call <a href={CONTACT.phone.href} className="font-medium underline">{CONTACT.phone.label}</a></li>}
               </ul>
               <p className="mt-4 max-w-prose text-sm text-ink-muted">For an initial enquiry, share your name, a way to reach you and your scheduling preferences. Keep diagnoses, medical aid numbers and reports for the secure intake process. <Link href="/privacy" className="underline">Website privacy</Link></p>
