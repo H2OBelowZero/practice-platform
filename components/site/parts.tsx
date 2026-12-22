@@ -7,7 +7,7 @@ import { SITE, servicePath } from "@/lib/site";
 import type { Service } from "@/lib/site/types";
 import { LinkButton } from "@/components/ui/button";
 import { BrandWave } from "@/components/shell/ornament";
-import { Icon, type IconName } from "@/components/ui/icon";
+import { Icon } from "@/components/ui/icon";
 
 export const CONTAINER = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
@@ -45,12 +45,12 @@ export function TextilePattern({ className }: { className?: string }) {
   return <span aria-hidden="true" className={cx("textile-pattern", className)} />;
 }
 
-export function PageIntro({ title, children }: { title: string; children: ReactNode }) {
+export function PageIntro({ title, children, illustration }: { illustration?: string; title: string; children: ReactNode }) {
   return (
     <header className="site-intro relative isolate overflow-hidden border-b border-line bg-sage-100">
       {SITE.brand && <BrandWave className="site-intro-wave" />}
       <div className={cx(CONTAINER, "relative py-12 sm:py-17")}>
-        <TextileAccent className="mb-4" />
+        {SITE.brand && illustration ? <Image className="mx-auto mb-3" src={"/images/" + illustration + ".webp"} width={136} height={136} alt="" unoptimized /> : <TextileAccent className="mb-4" />}
         <h1 className="max-w-3xl text-4xl leading-[1.12] sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink-muted">{children}</p>
       </div>
@@ -58,15 +58,6 @@ export function PageIntro({ title, children }: { title: string; children: ReactN
   );
 }
 
-const SERVICE_ICONS: Partial<Record<string, IconName>> = {
-  "adult-therapy": "lotus",
-  "child-and-play-therapy": "sprout",
-  "adolescent-therapy": "sprout",
-  "couples-therapy": "users",
-  "parental-guidance": "users",
-  "dbt-groups": "users",
-  "psychological-assessments": "balance",
-};
 
 export function ServiceList({ services }: { services: readonly Service[] }) {
   return (
@@ -75,7 +66,7 @@ export function ServiceList({ services }: { services: readonly Service[] }) {
         <li key={service.slug} id={service.legacyIds?.[0]} className="scroll-mt-24">
           {service.legacyIds?.slice(1).map((id) => <span key={id} id={id} className="block scroll-mt-24" />)}
           <Link href={servicePath(service.slug)} className={cx("group no-underline", SITE.brand ? "service-card lift grid h-full grid-cols-[auto_1fr_auto] items-start gap-x-3 gap-y-1 rounded-card border border-line bg-surface p-4" : "grid items-baseline gap-2 py-5 sm:grid-cols-[minmax(11rem,0.9fr)_1.45fr_auto] sm:gap-6 sm:py-6")}>
-            {SITE.brand && <span className="service-icon row-span-2"><Icon name={SERVICE_ICONS[service.slug] ?? "lotus"} /></span>}
+            {SITE.brand && <Image className="row-span-2 w-20 sm:w-24" alt="" src={"/images/" + service.slug + ".webp"} width={120} height={120} unoptimized />}
             <span className="font-display text-lg font-semibold text-sage-700 group-hover:underline">{service.title}</span>
             <span className={cx("text-base text-ink-muted", SITE.brand && "col-start-2 row-start-2")}>{service.summary}</span>
             <Icon name="chevron" className={cx("text-sage-700", SITE.brand ? "col-start-3 row-start-1 mt-1.5" : "hidden sm:block")} />

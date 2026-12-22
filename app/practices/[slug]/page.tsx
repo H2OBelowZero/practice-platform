@@ -26,8 +26,8 @@ export default async function ServicePage({ params }: Props) {
   return (
     <SiteShell>
       <JsonLd data={[breadcrumbSchema([{ name: "Services", path: "/practices" }, { name: service.title, path }]), serviceSchema(service, path)]} />
-      <PageIntro title={service.title}>{service.summary}</PageIntro>
-      <div className={cx(CONTAINER, "py-10 sm:py-14")}>
+      <PageIntro illustration={service.slug} title={service.title}>{service.summary}</PageIntro>
+      <div className={cx(CONTAINER, "max-w-4xl! py-10 sm:py-14")}>
         <Link href="/practices" className="font-medium underline">All services</Link>
         <div className="mt-7 grid max-w-3xl gap-7">
           <section><h2 className="text-2xl">How it works</h2><p className="mt-2 text-ink-muted">{service.focus}</p></section>

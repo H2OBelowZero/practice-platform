@@ -18,6 +18,7 @@ const INSIDE: { icon: IconName; text: string }[] = [
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; reset?: string }> }) {
   const { next, error, reset } = await searchParams;
   const safe = safeNext(next, "");
+  const therapist = safe === "/app" || safe.startsWith("/app/");
   return (
     // On wide screens the two panels break out of the narrow auth column; on phones they stack with the form first.
     <div className="grid overflow-hidden rounded-card border border-line bg-surface shadow-[var(--shadow-lift)] lg:-mx-48 lg:grid-cols-[0.9fr_1.1fr]">
@@ -29,6 +30,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           : <Arcs className="absolute -bottom-10 -left-16 w-[28rem] max-w-none -scale-x-100 opacity-70" />}
         <div className="relative">
           <p className="font-display text-3xl font-semibold tracking-tight text-gold-200 sm:text-4xl">Welcome back.</p>
+          {therapist ? (
+            <p className="mt-3 max-w-xs text-sage-300">Use your practice account to manage appointments, clinical notes and billing.</p>
+          ) : <>
           <p className="mt-3 max-w-xs text-sage-300">Your client portal keeps everything in one calm, private place.</p>
           <ul className="mt-8 flex flex-col gap-4">
             {INSIDE.map((i) => (
@@ -38,15 +42,16 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               </li>
             ))}
           </ul>
+          </>}
         </div>
       </div>
       <div className="order-1 p-6 sm:p-10 lg:order-2">
         <TextileAccent className="mb-4" />
-        <h1 className="mb-1">Sign in to your portal</h1>
+        <h1 className="mb-1">{therapist ? "Therapist sign in" : "Sign in to your portal"}</h1>
         <p className="mb-6 text-ink-muted">Use the email address you registered with.</p>
         {reset === "1" && <Notice>Your password was changed. Sign in with your new password.</Notice>}
         {error === "link" && <Notice>That link is invalid or has expired. Request a new one from &quot;Forgotten your password?&quot;.</Notice>}
-        <LoginForm next={safe || undefined} />
+        <LoginForm next={safe || undefined} therapist={therapist} />
       </div>
     </div>
   );

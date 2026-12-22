@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
 import { CONTAINER, Portrait, ServiceList, TextileAccent } from "@/components/site/parts";
 import { LinkButton } from "@/components/ui/button";
-import { BrandWave } from "@/components/shell/ornament";
+import Image from "next/image";
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 
@@ -20,14 +20,53 @@ export default function Home() {
   return (
     <SiteShell>
       <JsonLd data={[practiceSchema(), websiteSchema()]} />
-      <section className={cx("overflow-hidden border-b border-line", SITE.brand && "sinawe-hero")}>
-        {SITE.brand && <BrandWave className="hero-wave" />}
+      {SITE.brand ? <>
+        <section className="sinawe-hero">
+          <div className={cx(CONTAINER, "grid items-center gap-12 py-14 md:grid-cols-2 md:py-24 lg:py-28")}>
+            <div className="hero-in">
+              <p className="eyebrow">{LOCATION} · Online</p>
+              <h1 className="mt-5">Welcome to<br /><em>{SITE.brand}</em></h1>
+              <p className="mt-6 max-w-md text-lg text-ink-muted">Therapy for adults, adolescents and children from age five, in English, isiZulu and isiXhosa.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <LinkButton href={BOOKING_HREF}>Book an appointment</LinkButton>
+                <LinkButton href="/practices" variant="secondary">Our services <Icon name="chevron" /></LinkButton>
+              </div>
+            </div>
+            <div className="session-photo">
+              <Image src="/images/therapy-session.webp" alt="Two people talking during a therapy session" priority width={900} height={600} sizes="(min-width: 768px) 520px, 95vw" />
+            </div>
+          </div>
+        </section>
+        <section className={cx(CONTAINER, "home-services py-16 text-center sm:py-20")} aria-labelledby="home-services">
+          <p className="eyebrow">Our services</p>
+          <h2 className="mt-3 mb-9 text-4xl sm:text-5xl" id="home-services">How we can help</h2>
+          <ServiceList services={primaryServices} />
+          <Link href="/practices" className="mt-9 inline-flex min-h-11 items-center font-semibold underline">Explore all services →</Link>
+        </section>
+        <section className="bg-sage-100">
+          <div className={cx(CONTAINER, "grid items-center gap-9 py-14 md:grid-cols-[2fr_3fr] md:gap-20 md:py-20")}>
+            <div className="mx-auto max-w-xs overflow-hidden rounded-t-full rounded-b-2xl bg-sage-200"><Portrait /></div>
+            <div>
+              <p className="eyebrow">Meet your psychologist</p>
+              <h2 className="my-5 text-4xl sm:text-5xl">{SITE.practitioner}</h2>
+              <p>{SITE.biography[0]}</p>
+              <p className="mt-4">{SITE.biography[1]}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <LinkButton href="/about">About Zusiphe</LinkButton>
+                <Link href="/languages" className="font-medium underline">{SITE.languageNames.join(" · ")}</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </> : <>
+      <section className="overflow-hidden border-b border-line">
+
         <div className={cx(CONTAINER, "grid items-center gap-10 pt-12 pb-12 sm:pt-16 sm:pb-16", SITE.portrait && "md:grid-cols-[1.3fr_1fr]")}>
           <div className="hero-in">
             <TextileAccent className="mb-4" />
             <p className="mb-5 font-medium text-sage-700">{SITE.role}{LOCATION && <span> · {LOCATION}</span>}</p>
             <h1 className="max-w-[15ch] text-[clamp(2.65rem,6.8vw,5.2rem)] leading-[1.04] tracking-[-0.055em]">
-              {SITE.brand ? <>A space for the conversations <span className="text-sage-700">that matter.</span></> : SITE.headline}
+              {SITE.headline}
             </h1>
             <p className="mt-5 max-w-xl text-xl text-ink-muted">{SITE.introduction}</p>
             <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
@@ -55,7 +94,8 @@ export default function Home() {
         <ServiceList services={primaryServices} />
       </section>
 
-      <section className="border-y border-line bg-sage-100" aria-labelledby="home-first">
+      </>}
+      <section className="border-y border-line bg-surface" aria-labelledby="home-first">
         <div className={cx(CONTAINER, "grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]")}>
           <div>
             <h2 id="home-first" className="text-3xl sm:text-4xl">Your first appointment</h2>

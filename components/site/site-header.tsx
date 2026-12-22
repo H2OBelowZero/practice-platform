@@ -2,26 +2,33 @@
 
 import { BOOKING_HREF } from "@/lib/booking/entry";
 import Link from "@/components/ui/navigation-link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import { buttonClass } from "@/components/ui/button";
-import { BrandWave, SinaweMark } from "@/components/shell/ornament";
+import { SinaweMark } from "@/components/shell/ornament";
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 
-export function SiteHeader({ name, role, nav, branded }: {
+export function SiteHeader({ name, role, nav, services, branded }: {
   name: string;
   role: string;
   nav: readonly { href: string; label: string }[];
+  services: { href: string; label: string; slug: string }[];
   branded: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false);
+  const hoverOpened = useRef(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [dismissed, setDismissed] = useState(false);
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const close = () => menu.current?.close();
   useEffect(() => {
+    try { setDismissed(sessionStorage.getItem("hide-login-bar") === "yes"); } catch {}
     const desktop = matchMedia("(min-width: 64rem)");
     desktop.addEventListener("change", close);
     return () => desktop.removeEventListener("change", close);
@@ -38,10 +45,34 @@ export function SiteHeader({ name, role, nav, branded }: {
     </Link>
   );
 
+  const serviceLinks = (
+    <div className="service-links">
+      {services.map(({href, label, slug}) => (
+        <Link key={href} href={href} onClick={() => { close(); setExpanded(false); }}
+          aria-current={path === href ? "page" : undefined}>
+          <Image src={"/images/" + slug + ".webp"} alt="" width={52} height={52} unoptimized />
+          {label}
+        </Link>
+      ))}
+      <Link href="/practices" onClick={close} className="col-span-full justify-center">Explore all services →</Link>
+    </div>
+  );
+  const items = branded ? [{href: "/", label: "Home"}, ...nav, {href: "/faq", label: "FAQs"}] : nav;
+
   return (
+    <>
+    {branded && !dismissed && <aside className="login-strip" aria-label="Account access">
+      <span>Are you a therapist or a client?</span>
+      <Link href="/login?next=/app">Therapist login</Link>
+      <Link href="/login?next=/portal">Client login</Link>
+      <button aria-label="Dismiss login bar" onClick={() => {
+        setDismissed(true);
+        try { sessionStorage.setItem("hide-login-bar", "yes"); } catch {}
+      }}>×</button>
+    </aside>}
     <header className={cx("sticky top-0 z-40", branded ? "site-header" : "border-b border-line/70 bg-canvas/90 backdrop-blur-md")}>
       <div className={cx("mx-auto max-w-6xl", branded && "site-header-frame")}>
-      {branded && <BrandWave className="site-header-wave" />}
+
       <div className="relative flex min-h-18 items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8">
         <Link href="/" aria-label={branded ? "Sinawe Psychology home" : undefined} className="min-w-0 no-underline">
           {branded ? <SinaweMark /> : <>
@@ -49,10 +80,31 @@ export function SiteHeader({ name, role, nav, branded }: {
           <span className="mt-1 block text-xs leading-tight text-sage-700">{role}</span>
           </>}
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">{nav.map((n) => link(n.href, n.label))}</nav>
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
+          {items.map((n) => branded && n.href === "/practices" ? (
+            <div key={n.href} className="relative"
+              onMouseEnter={() => { if (!expanded && matchMedia("(hover: hover)").matches) { hoverOpened.current = true; setExpanded(true); } }}
+              onMouseLeave={e => { if (!e.currentTarget.matches(":focus-within") || !e.currentTarget.querySelector(":focus-visible")) setExpanded(false); }}
+              onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false); }}
+              onKeyDown={e => { if (e.key === "Escape") { setExpanded(false); trigger.current?.focus(); } }}>
+              <button ref={trigger} aria-expanded={expanded} aria-controls="services-panel"
+                className="flex items-center gap-2 text-[0.95rem] font-medium text-ink-muted"
+                onClick={e => {
+                  setExpanded((e.detail > 0 && hoverOpened.current) || !expanded);
+                  hoverOpened.current = false;
+                }}>
+                Services <span className="menu-caret" aria-hidden="true" />
+              </button>
+              <div id="services-panel" hidden={!expanded}>{serviceLinks}</div>
+            </div>
+          ) : link(n.href, n.label))}
+        </nav>
         <div className="flex items-center gap-2">
-          {/* Wrapped, not `hidden` on the link: buttonClass sets inline-flex, which wins over a bare `hidden`. */}
-          <span className="hidden sm:block"><Link href="/login" className={buttonClass("secondary", "px-4")}>Client portal</Link></span>
+          {branded ? <Link href="/login" aria-label="Log in" className="hidden min-h-11 min-w-11 items-center justify-center sm:flex">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 6 0 0 1 16 0v2"/>
+            </svg>
+          </Link> : <span className="hidden sm:block"><Link href="/login" className={buttonClass("secondary", "px-4")}>Client portal</Link></span>}
           <Link href={BOOKING_HREF} className={buttonClass("primary", "px-3 sm:px-4")}>Book</Link>
           <span className="lg:hidden">
             <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" aria-haspopup="dialog" onClick={() => { menu.current?.showModal(); setOpen(true); }} className={buttonClass("quiet", "px-2 sm:px-3")}>
@@ -83,10 +135,13 @@ export function SiteHeader({ name, role, nav, branded }: {
             <strong className="font-display text-xl">Menu</strong>
             <button className={buttonClass("quiet")} onClick={close} aria-label="Close menu">Close ×</button>
           </div>
-          <nav aria-label="Menu" className="stagger my-3">{nav.map((n) => link(n.href, n.label, true))}</nav>
+          <nav aria-label="Menu" className="stagger my-3">{items.map((n) => branded && n.href === "/practices" ?
+            <details key={n.href}><summary className="cursor-pointer px-3 py-3 text-lg font-medium">Services</summary>{serviceLinks}</details>
+            : link(n.href, n.label, true))}</nav>
           <Link href="/login" onClick={close} className={buttonClass("secondary", "w-full")}>Client portal</Link>
         </dialog>
       </div>
     </header>
+    </>
   );
 }

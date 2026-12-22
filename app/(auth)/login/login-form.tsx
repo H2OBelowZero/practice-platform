@@ -5,7 +5,7 @@ import Link from "@/components/ui/navigation-link";
 import { signIn } from "../actions";
 import { Field, FormError, SubmitButton } from "../ui";
 
-export function LoginForm({ next }: { next?: string }) {
+export function LoginForm({ next, therapist }: { next?: string; therapist?: boolean }) {
   const [state, action] = useActionState(signIn, null);
   const invalid = Boolean(state?.error);
   return (
@@ -17,7 +17,8 @@ export function LoginForm({ next }: { next?: string }) {
       <Field id="password" label="Password" type="password" autoComplete="current-password" required invalid={invalid} />
       <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
       <p className="mt-4"><Link href="/recover">Forgotten your password?</Link></p>
-      <p className="mt-2">New here? <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}>Create an account</Link></p>
+      {therapist ? <p className="mt-2"><Link href="/login?next=/portal">Client login</Link></p> :
+      <p className="mt-2">New here? <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}>Create an account</Link></p>}
     </form>
   );
 }

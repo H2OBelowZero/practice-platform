@@ -16,7 +16,7 @@ export async function SiteShell({ children, width }: { children: React.ReactNode
   return (
     <div className="site-shell flex min-h-dvh flex-col">
       <SkipLink />
-      <SiteHeader name={SITE.practitioner} role={SITE.role} nav={NAV} branded={!!SITE.brand} />
+      <SiteHeader name={SITE.practitioner} role={SITE.role} nav={NAV} services={SITE.services.map(({slug,title}) => ({ href: "/practices/" + slug, label: title, slug }))} branded={!!SITE.brand} />
       <main id="main" tabIndex={-1} className={cx("flex-1", width && "mx-auto w-full px-5 py-10 sm:px-8 lg:py-14", width === "narrow" && "max-w-xl", width === "standard" && "max-w-5xl")}>{children}</main>
       <div id="crisis-support" className={cx(CONTAINER, "scroll-mt-24 py-7")}><EmergencyNotice text={crisis} /></div>
       <footer className={cx("on-dark bg-sage-950 text-sage-300", SITE.brand && "site-footer")}>
