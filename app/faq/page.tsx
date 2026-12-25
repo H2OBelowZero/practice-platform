@@ -1,12 +1,12 @@
 import Link from "@/components/ui/navigation-link";
-import { QUESTIONS } from "@/lib/site";
+import { LOCATION, QUESTIONS } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { SiteShell } from "@/components/site/site-shell";
 import { CONTAINER, PageIntro } from "@/components/site/parts";
 import { cx } from "@/lib/cx";
 
-const description = "Answers about getting started, confidentiality, fees and booking.";
-export const metadata = pageMeta("/faq", "Common questions about therapy", description);
+const description = LOCATION ? `What to expect when you see a psychologist in ${LOCATION}. Find answers about referrals, confidentiality, therapy fees and online appointments.` : "Answers about getting started, confidentiality, fees and booking.";
+export const metadata = pageMeta("/faq", "Therapy and booking questions", description);
 
 export default function FaqPage() {
   return (

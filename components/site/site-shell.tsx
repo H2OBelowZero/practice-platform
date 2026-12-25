@@ -1,4 +1,4 @@
-import { BOOKING_HREF } from "@/lib/booking/entry";
+import { APPOINTMENT_HREF } from "@/lib/booking/entry";
 import Link from "@/components/ui/navigation-link";
 import { cx } from "@/lib/cx";
 import { ADDRESS, CONTACT, NAV, SITE } from "@/lib/site";
@@ -30,7 +30,7 @@ export async function SiteShell({ children, width }: { children: React.ReactNode
               {NAV.map(({ href, label }) => <li key={href}><Link href={href} className="text-white no-underline hover:text-gold-200 hover:underline">{label}</Link></li>)}
             </ul>
           </nav>
-          <Link href={BOOKING_HREF} className="action-control inline-flex min-h-11 min-w-25 items-center justify-center rounded-xl border border-gold-200 bg-sage-700 px-5 font-semibold text-white no-underline hover:bg-sage-800 hover:text-white">Book</Link>
+          <Link href={APPOINTMENT_HREF} className="action-control inline-flex min-h-11 min-w-25 items-center justify-center rounded-xl border border-gold-200 bg-sage-700 px-5 font-semibold text-white no-underline hover:bg-sage-800 hover:text-white">Book</Link>
         </div>
         <div className={cx(CONTAINER, "relative grid gap-6 py-7 md:grid-cols-[1.2fr_1fr_1fr]")}>
           <div>

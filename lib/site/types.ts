@@ -2,6 +2,7 @@ export type Service = {
   slug: string;
   title: string;
   summary: string;
+  focusTitle?: string;
   focus: string;
   firstVisit: string;
   format: string;

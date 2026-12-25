@@ -1,4 +1,4 @@
-import { BOOKING_HREF } from "@/lib/booking/entry";
+import { BOOKING_DEMO, APPOINTMENT_HREF } from "@/lib/booking/entry";
 import Link from "@/components/ui/navigation-link";
 import { ADDRESS, LOCATION, MAP_URL, SITE, articlePath } from "@/lib/site";
 import { DEFAULT_DESCRIPTION, PRACTICE_TITLE, pageMeta, practiceSchema, websiteSchema } from "@/lib/seo";
@@ -10,7 +10,7 @@ import Image from "next/image";
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 
-export const metadata = pageMeta("/", PRACTICE_TITLE, DEFAULT_DESCRIPTION);
+export const metadata = pageMeta("/", `${PRACTICE_TITLE} | ${SITE.brand ?? SITE.practitioner}`, DEFAULT_DESCRIPTION);
 
 export default function Home() {
   const featured = SITE.services.filter((service) => service.featured);
@@ -24,11 +24,11 @@ export default function Home() {
         <section className="sinawe-hero">
           <div className={cx(CONTAINER, "grid items-center gap-12 py-14 md:grid-cols-2 md:py-24 lg:py-28")}>
             <div className="hero-in">
-              <p className="eyebrow">{LOCATION} · Online</p>
-              <h1 className="mt-5">Welcome to<br /><em>{SITE.brand}</em></h1>
-              <p className="mt-6 max-w-md text-lg text-ink-muted">Therapy for adults, adolescents and children from age five, in English, isiZulu and isiXhosa.</p>
+              <p className="eyebrow">{SITE.brand}</p>
+              <h1 className="mt-5">{SITE.role}{SITE.address && <> in <em>{SITE.address.city}</em></>}</h1>
+              <p className="mt-6 max-w-md text-lg text-ink-muted">{SITE.introduction}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <LinkButton href={BOOKING_HREF}>Book an appointment</LinkButton>
+                <LinkButton href={APPOINTMENT_HREF}>{BOOKING_DEMO ? "Request an appointment" : "Book an appointment"}</LinkButton>
                 <LinkButton href="/practices" variant="secondary">Our services <Icon name="chevron" /></LinkButton>
               </div>
             </div>
@@ -38,8 +38,7 @@ export default function Home() {
           </div>
         </section>
         <section className={cx(CONTAINER, "home-services py-16 text-center sm:py-20")} aria-labelledby="home-services">
-          <p className="eyebrow">Our services</p>
-          <h2 className="mt-3 mb-9 text-4xl sm:text-5xl" id="home-services">How we can help</h2>
+          <h2 className="mb-9 text-4xl sm:text-5xl" id="home-services">Therapy for adults, teens and children</h2>
           <ServiceList services={primaryServices} />
           <Link href="/practices" className="mt-9 inline-flex min-h-11 items-center font-semibold underline">Explore all services →</Link>
         </section>
@@ -70,7 +69,7 @@ export default function Home() {
             </h1>
             <p className="mt-5 max-w-xl text-xl text-ink-muted">{SITE.introduction}</p>
             <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
-              <LinkButton href={BOOKING_HREF} className="rounded-full!"><Icon name="calendar" />Book an appointment<Icon name="chevron" /></LinkButton>
+              <LinkButton href={APPOINTMENT_HREF} className="rounded-full!"><Icon name="calendar" />Book an appointment<Icon name="chevron" /></LinkButton>
               <LinkButton href="/contact" variant="secondary" className="rounded-full!"><Icon name="phone" />Contact the practice<Icon name="chevron" /></LinkButton>
             </div>
             <p className="mt-6 text-sm leading-relaxed">
@@ -98,9 +97,9 @@ export default function Home() {
       <section className="border-y border-line bg-surface" aria-labelledby="home-first">
         <div className={cx(CONTAINER, "grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]")}>
           <div>
-            <h2 id="home-first" className="text-3xl sm:text-4xl">Your first appointment</h2>
+            <h2 id="home-first" className="text-3xl sm:text-4xl">What happens at your first therapy session?</h2>
             <ol className="mt-6 space-y-5">
-              <li><h3>Choose a session or get in touch</h3><p className="mt-1 max-w-prose text-ink-muted">See session options and prices before creating an account. Contact the practice to ask about a service you can’t see online.</p></li>
+              <li><h3>Arrange your appointment</h3><p className="mt-1 max-w-prose text-ink-muted">Check <Link className="underline" href="/fees">session fees</Link> and <Link className="underline" href="/contact">contact the practice</Link> about availability, your preferred language and online options.</p></li>
               <li><h3>Check your confirmation</h3><p className="mt-1 max-w-prose text-ink-muted">The practice will let you know how to attend and whether you need to complete anything in the secure portal.</p></li>
               <li><h3>Meet your psychologist</h3><p className="mt-1 max-w-prose text-ink-muted">You’ll have time to talk about what brought you in and ask questions about confidentiality, fees and next steps.</p></li>
             </ol>

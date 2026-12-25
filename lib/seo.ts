@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { CONTACT, LOCATION, SITE, SITE_INDEXABLE, guidePath, siteUrl } from "@/lib/site";
+import { CONTACT, LOCATION, MAP_URL, SITE, SITE_INDEXABLE, guidePath, siteUrl } from "@/lib/site";
+import { APPOINTMENT_HREF } from "@/lib/booking/entry";
 import type { Article, Service } from "@/lib/site/types";
 
-export const DEFAULT_DESCRIPTION = SITE.introduction;
-export const PRACTICE_TITLE = LOCATION ? `${SITE.role} in ${LOCATION}` : SITE.role;
+const siteName = SITE.brand ?? SITE.practitioner;
+export const DEFAULT_DESCRIPTION = LOCATION
+  ? `${SITE.practitioner} offers therapy for adults, teens and children from age five in ${LOCATION}. Ask about online sessions, fees and medical aid.`
+  : SITE.introduction;
+export const PRACTICE_TITLE = SITE.address ? `${SITE.role} in ${SITE.address.city}` : SITE.role;
 
 export function pageMeta(path: string, title: string, description: string, extra: Metadata = {}): Metadata {
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", locale: "en_ZA", siteName: SITE.practitioner, title, description, url: path, images: ["/opengraph-image"] },
+    openGraph: { type: "website", locale: "en_ZA", siteName, title, description, url: path, images: ["/opengraph-image"] },
     twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
     ...extra,
     ...(!SITE_INDEXABLE && { robots: { index: false, follow: false } }),
@@ -36,9 +40,9 @@ export function practiceSchema() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": abs("/#practice"),
-    name: SITE.practitioner,
+    name: siteName,
     url: siteUrl(),
-    description: DEFAULT_DESCRIPTION,
+    description: SITE.introduction,
     image: abs(SITE.portrait?.src ?? "/opengraph-image"),
     ...(address && {
       address: {
@@ -49,12 +53,20 @@ export function practiceSchema() {
         addressRegion: address.region,
         addressCountry: "ZA",
       },
-      areaServed: [address.city, address.region],
+      areaServed: [address.suburb, address.city],
+      hasMap: MAP_URL,
     }),
     ...(CONTACT.phone && { telephone: CONTACT.phone.href.slice(4) }),
     ...(SITE.email && { email: SITE.email }),
-    availableLanguage: SITE.languageNames,
-    founder: { "@type": "Person", name: SITE.practitioner, jobTitle: SITE.role },
+    employee: {
+      "@type": "Person",
+      "@id": abs("/about#psychologist"),
+      name: SITE.practitioner,
+      jobTitle: SITE.role,
+      url: abs("/about"),
+      knowsLanguage: SITE.languageNames,
+      ...(SITE.portrait && { image: abs(SITE.portrait.src) }),
+    },
   };
 }
 
@@ -62,7 +74,7 @@ export const websiteSchema = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": abs("/#website"),
-  name: SITE.practitioner,
+  name: siteName,
   url: siteUrl(),
   inLanguage: "en-ZA",
   publisher: { "@id": abs("/#practice") },
@@ -81,7 +93,8 @@ export const serviceSchema = (service: Service, path: string) => ({
   description: service.summary,
   url: abs(path),
   provider: { "@id": abs("/#practice") },
-  availableChannel: { "@type": "ServiceChannel", serviceUrl: abs(service.enquiry ? "/contact" : "/book"), availableLanguage: SITE.languageNames },
+  ...(LOCATION && { areaServed: LOCATION }),
+  availableChannel: { "@type": "ServiceChannel", serviceUrl: abs(service.enquiry ? "/contact" : APPOINTMENT_HREF), availableLanguage: SITE.languageNames },
 });
 
 export const articleSchema = (article: Article, path: string) => ({

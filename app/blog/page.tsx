@@ -7,13 +7,13 @@ import { CONTAINER, PageIntro } from "@/components/site/parts";
 import { cx } from "@/lib/cx";
 
 const description = "Read about starting therapy, choosing a service and questions to ask before your first appointment.";
-export const metadata = pageMeta("/blog", "Resources", description);
+export const metadata = pageMeta("/blog", "Mental health and therapy resources", description);
 
 export default function Blog() {
   return (
     <SiteShell>
       <JsonLd data={breadcrumbSchema([{ name: "Resources", path: "/blog" }])} />
-      <PageIntro title="Resources">{description}</PageIntro>
+      <PageIntro title="Mental health and therapy resources">{description}</PageIntro>
       <div className={cx(CONTAINER, "py-10 sm:py-14")}>
         {SITE.articles.length > 0 && (
           <ul className="divide-y divide-line border-y border-line">

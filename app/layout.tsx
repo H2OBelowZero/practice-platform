@@ -6,7 +6,7 @@ import { DEFAULT_DESCRIPTION, PRACTICE_TITLE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: `${PRACTICE_TITLE} | ${SITE.practitioner}`, template: `%s | ${SITE.practitioner}` },
+  title: { default: `${PRACTICE_TITLE} | ${SITE.brand ?? SITE.practitioner}`, template: `%s | ${SITE.brand ?? SITE.practitioner}` },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE.brand ?? SITE.practitioner,
   openGraph: { type: "website", locale: "en_ZA", siteName: SITE.brand ?? SITE.practitioner, images: ["/opengraph-image"] },

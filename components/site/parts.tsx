@@ -1,4 +1,4 @@
-import { BOOKING_HREF } from "@/lib/booking/entry";
+import { APPOINTMENT_HREF } from "@/lib/booking/entry";
 import Image from "next/image";
 import Link from "@/components/ui/navigation-link";
 import type { ReactNode } from "react";
@@ -85,11 +85,11 @@ export function CtaBand() {
         <div>
           <TextileAccent className="mb-3" />
           <h2 className={cx("text-2xl sm:text-3xl", SITE.brand && "text-white")}>Arrange an appointment</h2>
-          <p className={cx("mt-2", SITE.brand ? "text-sage-300" : "text-ink-muted")}>See available sessions or speak to the practice about what you need.</p>
+          <p className={cx("mt-2", SITE.brand ? "text-sage-300" : "text-ink-muted")}>Ask about session times, fees and the service you need.</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-3">
-          <LinkButton href={BOOKING_HREF}>Book an appointment</LinkButton>
-          <LinkButton href="/contact" variant="secondary">Contact the practice</LinkButton>
+          <LinkButton href={APPOINTMENT_HREF}>Request an appointment</LinkButton>
+          <LinkButton href="/fees" variant="secondary">Fees and medical aid</LinkButton>
         </div>
       </div>
     </section>

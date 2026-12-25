@@ -1,6 +1,6 @@
 "use client";
 
-import { BOOKING_HREF } from "@/lib/booking/entry";
+import { APPOINTMENT_HREF } from "@/lib/booking/entry";
 import Link from "@/components/ui/navigation-link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -105,7 +105,7 @@ export function SiteHeader({ name, role, nav, services, branded }: {
               <circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 6 0 0 1 16 0v2"/>
             </svg>
           </Link> : <span className="hidden sm:block"><Link href="/login" className={buttonClass("secondary", "px-4")}>Client portal</Link></span>}
-          <Link href={BOOKING_HREF} className={buttonClass("primary", "px-3 sm:px-4")}>Book</Link>
+          <Link href={APPOINTMENT_HREF} className={buttonClass("primary", "px-3 sm:px-4")}>Book</Link>
           <span className="lg:hidden">
             <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-menu" aria-haspopup="dialog" onClick={() => { menu.current?.showModal(); setOpen(true); }} className={buttonClass("quiet", "px-2 sm:px-3")}>
               <svg viewBox="0 0 16 16" width="1.2em" height="1.2em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
