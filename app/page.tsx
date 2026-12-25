@@ -1,6 +1,6 @@
 import { BOOKING_DEMO, APPOINTMENT_HREF } from "@/lib/booking/entry";
 import Link from "@/components/ui/navigation-link";
-import { ADDRESS, LOCATION, MAP_URL, SITE, articlePath } from "@/lib/site";
+import { ADDRESS, LOCATION, MAP_URL, SITE, SITE_INDEXABLE, articlePath, siteUrl } from "@/lib/site";
 import { DEFAULT_DESCRIPTION, PRACTICE_TITLE, pageMeta, practiceSchema, websiteSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/site/json-ld";
 import { SiteShell } from "@/components/site/site-shell";
@@ -10,7 +10,11 @@ import Image from "next/image";
 import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 
-export const metadata = pageMeta("/", `${PRACTICE_TITLE} | ${SITE.brand ?? SITE.practitioner}`, DEFAULT_DESCRIPTION);
+// Keep the Search Console ownership tag scoped to the verified public property.
+const verifySinawe = SITE_INDEXABLE && siteUrl() === "https://practice-platform-gules.vercel.app";
+export const metadata = pageMeta("/", `${PRACTICE_TITLE} | ${SITE.brand ?? SITE.practitioner}`, DEFAULT_DESCRIPTION, {
+  ...(verifySinawe && { verification: { google: "J6uCvGV8pdV5fNpNQhKGuuYbADLKWnjRidqPLMhHLHw" } }),
+});
 
 export default function Home() {
   const featured = SITE.services.filter((service) => service.featured);
